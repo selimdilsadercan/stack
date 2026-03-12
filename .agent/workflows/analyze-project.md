@@ -4,7 +4,9 @@ description: Bir projeyi mevcut karar bankasına göre analiz edip rapor oluştu
 // turbo-all
 1. En güncel karar listesini almak için toplama scriptini çalıştır: `python c:\Users\Lenovo\Desktop\stack\scripts\aggregate_decisions.py`
 2. Tüm karar düğümlerini ve seçeneklerini içeren `c:\Users\Lenovo\Desktop\stack\data\catalog_summary.json` dosyasını oku.
-3. Analiz edilecek projenin kod tabanını her bir karar düğümü için tara.
+3. Analiz edilecek projenin kod tabanını tara:
+   - **GitHub Projesi ise:** Önce projeyi `c:\Users\Lenovo\Desktop\stack\clones\<proje_adi>` klasörüne klonla. Analizi yerel kopyası üzerinde gerçekleştir.
+   - **Yerel Proje ise:** Mevcut dizin üzerinden devam et.
 4. Her karar düğümü için:
    - Projedeki tercihi tespit et ve mevcut opsiyonlarla eşleştir.
    - Eğer projedeki tercih mevcut opsiyonlarda yoksa "Custom / New Option Found" olarak işaretle.

@@ -1,0 +1,25 @@
+{
+  "id": "react-compiler-strategy",
+  "label": "React Compiler Strategy",
+  "category": "frontend-architecture",
+  "level": "detail",
+  "description": "Adopting the next-generation React Compiler for automated memoization and performance optimization.",
+  "options": [
+    {
+      "id": "standard-transpilation",
+      "label": "Standard Babel/SWC",
+      "rationale": "Requires manual useMemo/useCallback. Prone to human error and over-memoization."
+    },
+    {
+      "id": "react-compiler-babel",
+      "label": "React Compiler (Babel Plugin)",
+      "rationale": "Automated memoization during build time. Significantly improves runtime performance in React 19+."
+    }
+  ],
+  "selection_rationale": "React Compiler is preferred for React 19+ projects to reduce component rerenders without manual overhead.",
+  "rules": [
+    "Ensure codebase follows 'Rules of React' to avoid compiler bailouts.",
+    "Verify component behavior with the compiler enabled in development environments.",
+    "Use React 19 as the minimum dependency version."
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "vfx-implementation-engine",
+  "label": "VFX & Micro-Animation Implementation",
+  "category": "ui-experience",
+  "level": "detail",
+  "description": "Strategies for implementing visual effects like shakes, flips, and celebration animations.",
+  "options": [
+    {
+      "id": "js-driven-vfx",
+      "label": "JS-Driven VFX (Motion/GSAP)",
+      "rationale": "Dynamic, interactive, and easily chainable logic. Higher overhead."
+    },
+    {
+      "id": "native-css-keyframes",
+      "label": "Native CSS Keyframes",
+      "rationale": "Maximum performance (GPU accelerated), zero JS overhead. Best for repeatable UI states (shake, pulse)."
+    }
+  ],
+  "selection_rationale": "Native CSS Keyframes are prioritized for simple visual feedback to keep the main thread free for app logic.",
+  "rules": [
+    "Use 'will-change' property sparingly for complex transform/opacity animations.",
+    "Prefer CSS for animations that don't require complex conditional branching.",
+    "Ensure animations respect the 'prefers-reduced-motion' accessibility setting."
+  ]
+}

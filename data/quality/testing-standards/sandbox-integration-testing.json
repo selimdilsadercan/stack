@@ -1,0 +1,23 @@
+{
+  "id": "sandbox-integration-testing",
+  "label": "Sandbox Integration Testing",
+  "level": "standard",
+  "pillar": "quality",
+  "category": "testing-standards",
+  "description": "CLI araçlarının veya karmaşık entegrasyon süreçlerinin izole edilmiş 'dummy' projeler üzerinde uçtan uca test edilmesi.",
+  "rationale": "Gerçek dünya senaryolarını (installation, configuration) üretim ortamına dokunmadan güvenli bir şekilde doğrulamak.",
+  "options": [
+    {
+      "id": "unit-and-mock-testing",
+      "label": "Unit & Mock Testing",
+      "description": "Kod mantığını mocklar üzerinden test etme."
+    },
+    {
+      "id": "ephemeral-sandbox-testing",
+      "label": "Ephemeral Sandbox Testing",
+      "description": "Test anında geçici uygulama yapıları (apps/tests) oluşturup gerçek işlemler yapma."
+    }
+  ],
+  "default_option": "ephemeral-sandbox-testing",
+  "source": "shadcn-ui/ui Analysis"
+}

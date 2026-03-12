@@ -1,0 +1,30 @@
+{
+  "id": "ui-vfx-celebration",
+  "label": "UI Visual Effects (Celebration)",
+  "category": "ui-experience",
+  "level": "detail",
+  "description": "Enhancing user success moments with lightweight visual effects.",
+  "options": [
+    {
+      "id": "none",
+      "label": "None (Serious)",
+      "rationale": "Preferred for ultra-professional or analytical tools where distractions must be minimized."
+    },
+    {
+      "id": "canvas-confetti",
+      "label": "Canvas Confetti",
+      "rationale": "Extremely lightweight, high-performance canvas-based particle system. No DOM bloat."
+    },
+    {
+      "id": "lottie-animation",
+      "label": "Lottie Celebrations",
+      "rationale": "Rich, designer-controlled animations. Higher asset size but maximum visual quality."
+    }
+  ],
+  "selection_rationale": "Canvas Confetti is the standard for success signals due to its zero impact on subsequent DOM performance.",
+  "rules": [
+    "Trigger effects only on high-value user milestones.",
+    "Ensure 'prefers-reduced-motion' media query is respected.",
+    "Use worker-based canvas if main thread performance is critical."
+  ]
+}

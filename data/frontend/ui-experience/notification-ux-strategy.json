@@ -1,0 +1,30 @@
+{
+  "id": "notification-ux-strategy",
+  "label": "Notification UX Strategy",
+  "category": "ui-experience",
+  "level": "detail",
+  "description": "Strategies for communicating system status, errors, and success milestones to the user.",
+  "options": [
+    {
+      "id": "native-browser-alert",
+      "label": "Native Browser Alert",
+      "rationale": "Zero cost, high friction, ugly. Use only for catastrophic debugging failures."
+    },
+    {
+      "id": "contextual-status-indicator",
+      "label": "Contextual Status Indicator",
+      "rationale": "Inline status updates next to relevant UI elements. Minimal noise."
+    },
+    {
+      "id": "toast-notification-sonner",
+      "label": "Toast Notifications (Sonner)",
+      "rationale": "Modern, promise-aware toasts. Excellent UX for transient messages and asynchronous operations."
+    }
+  ],
+  "selection_rationale": "Sonner is preferred for its beautiful design and easy integration with async/promise-heavy workflows.",
+  "rules": [
+    "Never block user interaction with non-critical notifications.",
+    "Use different semantic colors (success, error, warning) consistently.",
+    "Ensure screen reader compatibility (aria-live)."
+  ]
+}

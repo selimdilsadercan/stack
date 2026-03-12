@@ -1,0 +1,25 @@
+{
+  "id": "frontend-dom-library",
+  "label": "Frontend DOM Library",
+  "category": "frontend-architecture",
+  "level": "detail",
+  "description": "Choosing a library for DOM manipulation and event handling in non-framework projects.",
+  "options": [
+    {
+      "id": "native-dom",
+      "label": "Native Browser APIs (No Lib)",
+      "rationale": "Zero bundle size, most future-proof. Requires more verbose code for complex selectors."
+    },
+    {
+      "id": "jquery",
+      "label": "jQuery (Modern v3+)",
+      "rationale": "High velocity for DOM manipulation and event delegated hooks. Legacy but stable."
+    }
+  ],
+  "selection_rationale": "Native DOM is preferred for performance, while jQuery is used for rapid prototyping in Vanilla projects.",
+  "rules": [
+    "Avoid jQuery if the project scale justifies a modern framework.",
+    "Use modern jQuery (v3.x+) features and avoid deprecated methods.",
+    "Prefer 'document.querySelector' in native projects."
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "python-concurrency-pattern",
+  "label": "Python Concurrency Pattern",
+  "category": "backend-standards",
+  "level": "detail",
+  "description": "Choosing the right execution model for Python-based backends to handle I/O and CPU-intensive tasks.",
+  "options": [
+    {
+      "id": "pure-asyncio",
+      "label": "Pure Asyncio (Single-threaded)",
+      "rationale": "Best for lightweight I/O bound tasks. Simple mental model if everything is non-blocking."
+    },
+    {
+      "id": "hybrid-async-threading",
+      "label": "Hybrid (Asyncio + Threading)",
+      "rationale": "Allows running blocking/CPU-intensive code in separate threads while keeping the main event loop responsive."
+    },
+    {
+      "id": "multiprocessing-pool",
+      "label": "Multiprocessing Pool",
+      "rationale": "True parallelism for CPU-bound tasks, bypassing the GIL. Higher memory overhead."
+    }
+  ],
+  "selection_rationale": "A hybrid model is chosen for engines that require millisecond-level busy-wait loops to avoid blocking the API's async event loop.",
+  "rules": [
+    "Use 'asyncio.to_thread' for wrapping legacy blocking calls.",
+    "Always mark the main thread as daemon if it manages essential hardware/timing logic.",
+    "Use thread-safe queues (queue.Queue) for communication between threads and async tasks."
+  ]
+}

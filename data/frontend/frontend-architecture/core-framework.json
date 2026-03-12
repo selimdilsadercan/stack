@@ -15,6 +15,17 @@
       "label": "Vite + React",
       "description": "Client-side build tool for fast SPA development.",
       "rules": ["Keep build artifacts light", "Use relative path aliases (@/*)"]
+    },
+    {
+      "id": "vanilla-web",
+      "label": "Vanilla Web (No Framework)",
+      "description": "Pure HTML, CSS, and JavaScript without build steps or frameworks.",
+      "rules": ["Maintain clean DOM access patterns", "Use native ES modules where possible"]
     }
+  ],
+  "selection_rationale": "Next.js is preferred for complex apps, while Vanilla Web is ideal for lightweight, zero-dependency tools or landing pages.",
+  "rules": [
+    "Choose based on product scale and SEO requirements.",
+    "Avoid framework overhead for simple interactive visual tools."
   ]
 }

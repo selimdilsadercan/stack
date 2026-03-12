@@ -1,0 +1,30 @@
+{
+  "id": "backend-session-management",
+  "label": "Backend Session Management",
+  "category": "backend-standards",
+  "level": "standard",
+  "description": "Strategies for managing user session state and persistence in the backend.",
+  "options": [
+    {
+      "id": "jwt-stateless",
+      "label": "Stateless JWT (No Session Store)",
+      "rationale": "High scalability, no server-side state. Difficult to revoke tokens instantly."
+    },
+    {
+      "id": "in-memory-session",
+      "label": "In-Memory Session (Stateful)",
+      "rationale": "Simple development, fast access. Requires session-affinity (sticky sessions) in load balancers."
+    },
+    {
+      "id": "distributed-session-redis",
+      "label": "Distributed Session (Redis/KeyDB)",
+      "rationale": "Combines stateful logic with high availability. Standard for multi-instance production environments."
+    }
+  ],
+  "selection_rationale": "In-memory session with sticky sessions is often sufficient for specialized tools, while Redis is preferred for general high-availability apps.",
+  "rules": [
+    "Always use UUID v4 for Session IDs.",
+    "Implement a cleanup task for expired sessions.",
+    "Ensure session timeouts are configured based on security requirements."
+  ]
+}

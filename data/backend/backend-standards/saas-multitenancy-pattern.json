@@ -1,0 +1,30 @@
+{
+  "id": "saas-multitenancy-pattern",
+  "label": "SaaS Multitenancy Pattern",
+  "category": "backend-standards",
+  "level": "core",
+  "description": "Architectural approach for isolating data and logic between different customers (tenants).",
+  "options": [
+    {
+      "id": "data-isolation-row-level",
+      "label": "Row-Level Isolation (Shared DB)",
+      "rationale": "All tenants share tables; every query filtered by 'company_id'. Cost-effective and easier to manage migrations."
+    },
+    {
+      "id": "data-isolation-schema-level",
+      "label": "Schema-Level Isolation",
+      "rationale": "Separate schema per tenant. Better security, harder to scale to thousands of clients."
+    },
+    {
+      "id": "dedicated-database-per-tenant",
+      "label": "Dedicated Database per Tenant",
+      "rationale": "Maximum isolation. Highest cost and maintenance complexity."
+    }
+  ],
+  "selection_rationale": "Row-level isolation is preferred for SaaS platforms seeking high scalability and simple operational management.",
+  "rules": [
+    "Every DB table must include a 'company_id' column.",
+    "Implement a middleware/wrapper to automatically inject company_id filters into queries.",
+    "Validate API keys/sessions against the specific company_id in every request layer."
+  ]
+}

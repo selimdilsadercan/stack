@@ -1,0 +1,25 @@
+{
+  "id": "dev-db-observability",
+  "label": "Dev Database Observability",
+  "category": "project-management",
+  "level": "detail",
+  "description": "Integration of database browsing and management tools directly into the development environment.",
+  "options": [
+    {
+      "id": "external-db-client",
+      "label": "External DB Client (DBeaver/Navicat)",
+      "rationale": "Standard, but requires manual connection configuration for every dev."
+    },
+    {
+      "id": "dockerized-db-browser",
+      "label": "Dockerized DB Browser (CloudBeaver/PgWeb)",
+      "rationale": "Runs as part of the dev stack. Zero-config access for anyone who runs 'docker-compose up'."
+    }
+  ],
+  "selection_rationale": "Adding browser-based DB tools to the local dev stack reduces onboarding time and makes data debugging more accessible.",
+  "rules": [
+    "Only include these containers in development or staging environments.",
+    "Use read-only modes where possible to prevent accidental production data loss (if linked).",
+    "Standardize on a tool that supports the project's primary database (e.g., PgWeb for Postgres)."
+  ]
+}

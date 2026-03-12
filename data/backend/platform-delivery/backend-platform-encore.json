@@ -1,0 +1,25 @@
+{
+  "id": "backend-platform-encore",
+  "label": "Encore Backend Platform",
+  "category": "platform-delivery",
+  "level": "standard",
+  "description": "Using Encore.dev to automate infrastructure, service discovery, and type-safe API communication.",
+  "options": [
+    {
+      "id": "manual-infra-k8s",
+      "label": "Manual Infra (K8s/Terraform)",
+      "rationale": "Maximum control, high maintenance overhead."
+    },
+    {
+      "id": "encore-automated-infra",
+      "label": "Encore Automated Platform",
+      "rationale": "Infrastructure is defined in code (TypeScript/Go). Automated cloud provisioning, tracing, and client generation."
+    }
+  ],
+  "selection_rationale": "Encore is chosen to eliminate boilerplate, automate service discovery, and provide automatic frontend client generation.",
+  "rules": [
+    "Leverage 'encore gen client' to maintain type-safety between frontend and backend.",
+    "Define all infrastructure (Databases, Pub/Sub) using Encore's built-in SDK.",
+    "Utilize Encore's automatic tracing for debugging complex distributed requests."
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "concurrency-control-strategy",
+  "label": "Concurrency & Rate Control Strategy",
+  "category": "backend-standards",
+  "level": "detail",
+  "description": "Managing request throughput and resource allocation to prevent server exhaustion and optimize throughput.",
+  "options": [
+    {
+      "id": "os-threads-unbound",
+      "label": "Unbound Threading",
+      "rationale": "High memory overhead, risks crashing under high load due to thread exhaustion."
+    },
+    {
+      "id": "backoff-retry",
+      "label": "Adaptive Backoff & Retry",
+      "rationale": "Dynamically adjusts request intervals based on server response codes (e.g., VAL16/VAL02)."
+    },
+    {
+      "id": "concurrency-limit-worker",
+      "label": "Fixed Concurrency Limits per Worker",
+      "rationale": "Ensures predictable resource usage (e.g., Uvicorn limit-concurrency=300)."
+    }
+  ],
+  "selection_rationale": "Bound concurrency combined with adaptive backoff ensures maximum throughput without triggering server-side flood protection.",
+  "rules": [
+    "Always set maximum worker threads/concurrency limits.",
+    "Implement jitter in retry intervals to avoid the 'thundering herd' problem.",
+    "Monitor worker utilization and scale horizontally if limits are consistently hit."
+  ]
+}

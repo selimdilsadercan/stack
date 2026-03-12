@@ -1,0 +1,25 @@
+{
+  "id": "sector-specific-ai-rules",
+  "label": "Sector-Specific AI Rules",
+  "category": "ai-strategy",
+  "level": "detail",
+  "description": "Managing domain-specific logic and PPE requirements for different industrial sectors (Food, Construction, etc.).",
+  "options": [
+    {
+      "id": "monolithic-generic-model",
+      "label": "Monolithic Generic Model",
+      "rationale": "One model detects everything for all sectors. Difficult to scale or specialize."
+    },
+    {
+      "id": "plug-and-play-sector-managers",
+      "label": "Plug-and-Play Sector Managers",
+      "rationale": "Modular logic where each sector (e.g., Food vs. Construction) has its own rule set (e.g., must wear hairnet vs. must wear helmet)."
+    }
+  ],
+  "selection_rationale": "A modular manager/factory pattern is chosen to allow rapid onboarding of new industrial sectors without breaking existing logic.",
+  "rules": [
+    "Use a Factory Pattern to instantiate sector-specific detectors.",
+    "Define sector rules in JSON/Config files rather than hardcoding in the AI engine.",
+    "Support composite rules (e.g., Sector X requires Rule A AND Rule B)."
+  ]
+}

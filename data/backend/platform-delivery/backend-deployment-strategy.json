@@ -1,0 +1,34 @@
+{
+  "id": "backend-deployment-strategy",
+  "label": "Backend Deployment & Hosting Strategy",
+  "category": "platform-delivery",
+  "level": "standard",
+  "pillar": "backend",
+  "options": [
+    {
+      "id": "managed-container-orchestration",
+      "label": "Managed Container (AWS ECS / Cloud Run)",
+      "rationale": "High scalability and reliability with zero server management. Industry standard for production-grade microservices."
+    },
+    {
+      "id": "developer-paas",
+      "label": "Developer PaaS (Railway / Render / Vercel)",
+      "rationale": "Extreme speed of deployment with zero infra setup. Best for MVPs and small to medium scale apps."
+    },
+    {
+      "id": "self-hosted-vps-docker",
+      "label": "Self-Hosted VPS (Hetzner / DO + Docker Compose)",
+      "rationale": "Most cost-effective for stable workloads. Full control over the OS and hardware, but higher maintenance overhead."
+    },
+    {
+      "id": "automated-cloud-encore",
+      "label": "Automated Cloud (Encore / SST)",
+      "rationale": "The infrastructure is derived from code. Truly serverless experience with automated provisioning."
+    }
+  ],
+  "selection_rationale": "Selected based on the team's DevOps capacity and the need for scalability vs cost control.",
+  "rules": [
+    "Production environments MUST use automated rolling deployments (No downtime).",
+    "Health checks and auto-restart policies must be active."
+  ]
+}

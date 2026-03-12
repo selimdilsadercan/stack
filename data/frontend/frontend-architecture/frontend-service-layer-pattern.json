@@ -1,0 +1,30 @@
+{
+  "id": "frontend-service-layer-pattern",
+  "label": "Frontend Service Layer Pattern",
+  "category": "frontend-architecture",
+  "level": "standard",
+  "description": "Organizing API communication and business logic into a dedicated, reusable service layer.",
+  "options": [
+    {
+      "id": "component-direct-fetch",
+      "label": "Component-Direct Fetch",
+      "rationale": "Fast for very small MVPs. Leads to code duplication and difficulty in managing base URLs/headers."
+    },
+    {
+      "id": "dedicated-service-lib",
+      "label": "Dedicated Service Lib (lib/api.ts)",
+      "rationale": "Centralizes all network logic, error handling, and type definitions. Highly maintainable and testable."
+    },
+    {
+      "id": "hook-based-services",
+      "label": "Hook-based Services",
+      "rationale": "Encapsulates logic within custom hooks. Best for state-heavy interactions but can obscure pure logic."
+    }
+  ],
+  "selection_rationale": "A dedicated service library (lib/api.ts) is chosen to maintain a clean separation between UI components and network protocols.",
+  "rules": [
+    "Centralize API base URLs and global header configurations.",
+    "Export strongly typed response models.",
+    "Implement consistent error handling for all network requests."
+  ]
+}

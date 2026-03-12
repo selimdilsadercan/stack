@@ -1,0 +1,30 @@
+{
+  "id": "api-rate-limiting-strategy",
+  "label": "API Rate Limiting Strategy",
+  "category": "security-standards",
+  "level": "standard",
+  "description": "Protecting API resources from abuse and DoS attacks through request throttling.",
+  "options": [
+    {
+      "id": "infrastructure-waf",
+      "label": "Infrastructure Level (WAF/CloudFlare)",
+      "rationale": "Blocks attacks before they reach the application. Limited visibility into user-specific logic."
+    },
+    {
+      "id": "application-middleware",
+      "label": "Application Middleware (SlowAPI/Limiter)",
+      "rationale": "Fine-grained control based on user identity or session. Ideal for protecting specific endpoints (e.g., /config)."
+    },
+    {
+      "id": "redis-global-limiter",
+      "label": "Distributed Rate Limiter (Redis)",
+      "rationale": "Global synchronization across multiple server instances. Requires a shared datastore."
+    }
+  ],
+  "selection_rationale": "Application-level middleware is prioritized for fine-grained protection of specialized business logic endpoints.",
+  "rules": [
+    "Apply strict limits to sensitive endpoints (auth, config, payment).",
+    "Return 429 Too Many Requests with descriptive messages.",
+    "Use consistent keys (IP or Session ID) for tracking quotas."
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "ai-performance-optimization-strategy",
+  "label": "AI Performance Optimization Strategy",
+  "category": "ai-strategy",
+  "level": "standard",
+  "description": "Techniques for maintaining real-time performance in high-load AI video processing environments.",
+  "options": [
+    {
+      "id": "fixed-quality-processing",
+      "label": "Fixed Quality Processing",
+      "rationale": "Always processes at maximum resolution. High accuracy but leads to lag and frame drops on lower-tier hardware."
+    },
+    {
+      "id": "adaptive-inference-pipeline",
+      "label": "Adaptive Inference Pipeline",
+      "rationale": "Dynamically adjusts resolution (e.g., downscaling to 640px), skips frames during I/O lag, and clears memory caches pro-actively based on system metrics."
+    }
+  ],
+  "selection_rationale": "An adaptive pipeline is essential for edge-case hardware (low GPU/CPU) to ensure the system remains responsive even under heavy load.",
+  "rules": [
+    "Monitor system metrics (FPS, CPU, GPU) in real-time.",
+    "Implement frame-skipping if the processing queue exceeds a predefined threshold (e.g., 5 frames).",
+    "Use thread-safe queues for decoupling video ingestion from AI inference."
+  ]
+}

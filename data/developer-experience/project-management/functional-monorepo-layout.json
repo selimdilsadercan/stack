@@ -1,0 +1,23 @@
+{
+  "id": "functional-monorepo-layout",
+  "label": "Functional Monorepo Segmentation",
+  "level": "standard",
+  "pillar": "developer-experience",
+  "category": "project-management",
+  "description": "Monorepo hiyerarşisinin teknik katmanlar yerine fonksiyonel rollere (apps, packages, tests) göre bölünmesi stratejisi.",
+  "rationale": "Geliştirme, dağıtım ve test süreçlerini birbirinden izole ederek monorepo karmaşıklığını yönetmek ve bağımsız ölçeklendirme sağlamak.",
+  "options": [
+    {
+      "id": "technical-segmentation",
+      "label": "Technical Segmentation (ui, web, api)",
+      "description": "Klasörlerin kod tiplerine göre ayrılması."
+    },
+    {
+      "id": "functional-roled-segmentation",
+      "label": "Functional Role Segmentation (apps, packages, tools)",
+      "description": "Klasörlerin projedeki rollerine (ürün, kütüphane, otomasyon) göre ayrılması."
+    }
+  ],
+  "default_option": "functional-roled-segmentation",
+  "source": "shadcn-ui/ui Analysis"
+}

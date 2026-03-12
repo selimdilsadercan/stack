@@ -1,0 +1,23 @@
+{
+  "id": "ui-delivery-model",
+  "label": "UI Component Delivery Model",
+  "level": "core",
+  "pillar": "frontend",
+  "category": "frontend-architecture",
+  "description": "UI bileşenlerinin son kullanıcıya hangi formatta ulaştırılacağı kararı.",
+  "rationale": "Kullanıcının bileşen üzerinde tam kontrol sahibi olmasını sağlamak (copy-paste) veya bakım kolaylığı (dependency update) arasında seçim yapmak.",
+  "options": [
+    {
+      "id": "npm-package-distribution",
+      "label": "NPM Package Distribution",
+      "description": "Bileşenler derlenmiş bir kütüphane (library) olarak dağıtılır."
+    },
+    {
+      "id": "source-registry-distribution",
+      "label": "Source Code Registry (Copy-Paste)",
+      "description": "Bileşenler ham kaynak kodu olarak registry üzerinden dağıtılır ve kullanıcı projesine kopyalanır."
+    }
+  ],
+  "default_option": "source-registry-distribution",
+  "source": "shadcn-ui/ui Analysis"
+}

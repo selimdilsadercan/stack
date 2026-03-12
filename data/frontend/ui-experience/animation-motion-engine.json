@@ -7,13 +7,20 @@
   "options": [
     {
       "id": "framer-motion",
-      "label": "Framer Motion",
+      "label": "Framer Motion (v11-)",
       "description": "An open source motion library for React.",
-      "selection_rationale": "High-level declarative syntax, powerful layout animations, and gesture support.",
       "rules": [
         "Use AnimatePresence for mount/unmount transitions.",
-        "Leverage 'layout' prop for smooth sibling reordering.",
-        "Prefer CSS transitions for simple hover effects to save performance."
+        "Leverage 'layout' prop for smooth sibling reordering."
+      ]
+    },
+    {
+      "id": "motion-v12",
+      "label": "Motion v12 (React 19 Native)",
+      "description": "Ultra-lightweight successor to Framer Motion, optimized for React 19 Compiler.",
+      "rules": [
+        "Prefer declarative animations for state changes.",
+        "Use with React 19 for maximum performance benefits."
       ]
     },
     {
@@ -22,5 +29,10 @@
       "description": "Professional-grade animation for high-performance requirements.",
       "rules": ["Manage timelines globally", "Optimize for canvas/SVG intensive apps"]
     }
+  ],
+  "selection_rationale": "Motion v12 is preferred for new React 19 projects due to its native compiler support and smaller size.",
+  "rules": [
+    "Prefer CSS transitions for simple hover effects to save performance.",
+    "Respect 'prefers-reduced-motion' media query."
   ]
 }

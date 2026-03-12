@@ -1,0 +1,25 @@
+{
+  "id": "developer-service-hub",
+  "label": "Developer Service Hub",
+  "category": "project-management",
+  "level": "detail",
+  "description": "A centralized entry point or dashboard for developers to access all various services in a multi-service local environment.",
+  "options": [
+    {
+      "id": "manual-port-tracking",
+      "label": "Manual Port Tracking (README)",
+      "rationale": "Zero infra cost, high cognitive load. Developers must remember ports like 3000, 5000, 8080, etc."
+    },
+    {
+      "id": "centralized-port-hub",
+      "label": "Centralized Port Hub (Nginx/HTML)",
+      "rationale": "A single UI (e.g., at port 8080) that links to all running services (Frontend, Backend, DB, Logs). Significant DX boost."
+    }
+  ],
+  "selection_rationale": "A localized Hub UI is used to provide a 'single pane of glass' for developers managing complex multi-service ecosystems.",
+  "rules": [
+    "Run the hub as a lightweight container in Docker Compose.",
+    "Ensure health checks are used so the hub only shows services that are actually running.",
+    "Include links to database explorers and API documentation."
+  ]
+}

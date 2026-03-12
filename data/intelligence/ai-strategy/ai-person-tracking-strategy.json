@@ -1,0 +1,30 @@
+{
+  "id": "ai-person-tracking-strategy",
+  "label": "AI Person Tracking Strategy",
+  "category": "ai-strategy",
+  "level": "standard",
+  "description": "Techniques for identifying and tracking unique individuals across multiple video frames to prevent duplicate alerts.",
+  "options": [
+    {
+      "id": "iou-overlap-tracking",
+      "label": "IoU (Intersection over Union) Tracking",
+      "rationale": "Tracks individuals based on spatial overlap between frames. Simple, fast, and remarkably effective for non-crowded static cameras."
+    },
+    {
+      "id": "deep-reid",
+      "label": "Deep Re-Identification (Re-ID)",
+      "rationale": "Uses feature vectors to track people even if they disappear/reappear. High accuracy but high GPU cost."
+    },
+    {
+      "id": "greedy-spatial-matching",
+      "label": "Greedy Spatial Matching",
+      "rationale": "Simple closest-neighbor matching. Very fast but prone to ID-switching in high-motion scenes."
+    }
+  ],
+  "selection_rationale": "IoU-based tracking with a greedy matching fallback is preferred for industrial safety apps where camera positions are static and high speed is required.",
+  "rules": [
+    "Implement an 'IOU Threshold' (e.g., 0.3) for valid person matching.",
+    "Use a 'Person Timeout' to purge tracking data for individuals leaving the scene.",
+    "Maintain a thread-safe global tracking state for multi-camera streams."
+  ]
+}

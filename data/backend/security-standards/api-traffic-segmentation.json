@@ -1,0 +1,25 @@
+{
+  "id": "api-traffic-segmentation",
+  "label": "API Traffic Segmentation",
+  "category": "security-standards",
+  "level": "detail",
+  "description": "Differentiating security and traffic rules based on the sensitivity of the endpoint (e.g., Auth vs. General API).",
+  "options": [
+    {
+      "id": "unified-traffic-rules",
+      "label": "Unified Traffic Rules",
+      "rationale": "Same rate limits and security headers for all endpoints. Simple to configure but insecure for high-risk points."
+    },
+    {
+      "id": "tiered-segmentation",
+      "label": "Tiered Segmentation (Auth/API/Static)",
+      "rationale": "Stricter rate limits for login/register (e.g., 5req/min) and relaxed limits for general API (e.g., 100req/min). Different CSP rules per path."
+    }
+  ],
+  "selection_rationale": "Segmentation is chosen to prevent brute-force attacks on sensitive endpoints without impacting the performance/UX of the regular application data-flow.",
+  "rules": [
+    "Define separate Nginx limit_req_zones for 'Auth' and 'General API'.",
+    "Disable caching for dynamic API responses while enforcing aggressive caching for static assets.",
+    "Use strict Content Security Policies (CSP) globally, with exceptions only where necessary."
+  ]
+}

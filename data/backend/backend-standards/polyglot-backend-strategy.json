@@ -1,0 +1,25 @@
+{
+  "id": "polyglot-backend-strategy",
+  "label": "Polyglot Backend Strategy",
+  "category": "backend-standards",
+  "level": "standard",
+  "description": "Using multiple programming languages or frameworks in the same backend ecosystem to leverage specific ecosystem strengths (e.g., Python for AI, Go/TS for services).",
+  "options": [
+    {
+      "id": "monolithic-single-language",
+      "label": "Monolithic Single-Language",
+      "rationale": "Easier to maintain, single skill set required. Might lead to compromises in specific domains like AI or high-concurrency."
+    },
+    {
+      "id": "polyglot-service-mesh",
+      "label": "Polyglot Service Mesh",
+      "rationale": "Different services use different languages. Best for complex platforms where AI logic needs Python and API layers need Go/TS for scale."
+    }
+  ],
+  "selection_rationale": "A polyglot approach is chosen to combine Python's massive AI ecosystem with the developer velocity and performance of modern TypeScript/Go backend platforms.",
+  "rules": [
+    "Define clear inter-service communication protocols (REST, gRPC, or shared DB).",
+    "Use Docker to manage the different runtime environments consistently.",
+    "Standardize logging and monitoring across all languages."
+  ]
+}

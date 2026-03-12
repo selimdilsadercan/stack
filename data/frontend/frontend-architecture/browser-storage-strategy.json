@@ -1,0 +1,30 @@
+{
+  "id": "browser-storage-strategy",
+  "label": "Browser Storage Strategy",
+  "category": "frontend-architecture",
+  "level": "standard",
+  "description": "Choosing the right client-side storage mechanism for persistence.",
+  "options": [
+    {
+      "id": "none",
+      "label": "None (Memory only)",
+      "rationale": "High security, but state is lost on refresh."
+    },
+    {
+      "id": "local-storage",
+      "label": "LocalStorage",
+      "rationale": "Simple, synchronous key-value storage for small data sets (e.g., settings, scores)."
+    },
+    {
+      "id": "indexed-db",
+      "label": "IndexedDB",
+      "rationale": "Asynchronous, transactional storage for large or structured data sets."
+    }
+  ],
+  "selection_rationale": "LocalStorage is the default for simple state persistence, while IndexedDB is reserved for complex data requirements.",
+  "rules": [
+    "Never store sensitive data (PII, tokens) in plain text.",
+    "Handle quota exceeded errors gracefully.",
+    "Use JSON stringification for complex objects in LocalStorage."
+  ]
+}

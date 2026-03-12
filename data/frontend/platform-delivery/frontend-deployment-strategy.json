@@ -1,0 +1,29 @@
+{
+  "id": "frontend-deployment-strategy",
+  "label": "Frontend Hosting & Deployment Strategy",
+  "category": "platform-delivery",
+  "level": "standard",
+  "pillar": "frontend",
+  "options": [
+    {
+      "id": "edge-paas-vercel",
+      "label": "Edge Optimized PaaS (Vercel / Netlify)",
+      "rationale": "Best-in-class performance for Next.js. Integrated CI/CD, preview deployments, and global CDN (Edge) out of the box."
+    },
+    {
+      "id": "static-cloud-storage",
+      "label": "Cloud Storage (S3 + CloudFront)",
+      "rationale": "Most cost-effective for pure static sites (SPA). High durability and global delivery via CDN."
+    },
+    {
+      "id": "containerized-ssr",
+      "label": "Containerized SSR (Docker on ECS / K8s)",
+      "rationale": "Required if the frontend must stay within a private cloud or needs specific custom server runtimes."
+    }
+  ],
+  "selection_rationale": "Vercel is the primary choice for Next.js applications due to its specialized optimizations for the framework.",
+  "rules": [
+    "Use Preview Deployments for every Pull Request to enable collaborative reviews.",
+    "Global CDN must be active to ensure low latency for users worldwide."
+  ]
+}

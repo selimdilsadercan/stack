@@ -8,20 +8,20 @@
     {
       "id": "aws-ecs-fargate",
       "label": "AWS ECS Fargate",
-      "rationale": "Serverless container execution. No server management, pay-per-use, and deep native integration with AWS."
+      "rationale": "Serverless container execution on AWS. Deep native integration with CloudWatch and IAM."
+    },
+    {
+      "id": "google-cloud-run",
+      "label": "Google Cloud Run",
+      "rationale": "Highly scalable, serverless container platform on GCP. Excellent for low-latency scale-to-zero workloads and session-affinity."
     },
     {
       "id": "kubernetes-managed",
       "label": "Managed Kubernetes (EKS/GKE)",
       "rationale": "Industry standard for complex multi-service architectures. Maximum portability and scalability."
-    },
-    {
-      "id": "traditional-docker-compose",
-      "label": "Docker Compose (Single Instance)",
-      "rationale": "Simple and low-cost for small projects or early MVPs."
     }
   ],
-  "selection_rationale": "ECS Fargate is chosen for its balance of power and zero-maintenance overhead for containerized workloads.",
+  "selection_rationale": "Cloud Run or ECS Fargate are preferred for their zero-maintenance overhead for containerized workloads.",
   "rules": [
     "Tasks MUST use IAM execution roles for least-privilege access to cloud resources.",
     "Health checks must be configured at the Load Balancer level."

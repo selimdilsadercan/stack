@@ -1,0 +1,30 @@
+{
+  "id": "ai-detection-tiering",
+  "label": "AI Detection Tiering Strategy",
+  "category": "ai-strategy",
+  "level": "standard",
+  "description": "Strategies for balancing AI detection accuracy with processing speed based on hardware constraints and use case sensitivity.",
+  "options": [
+    {
+      "id": "accuracy-optimized-pose",
+      "label": "Accuracy-Optimized (Pose-Aware)",
+      "rationale": "Uses pose estimation (Keypoints) alongside object detection to provide high-precision context. Best for safety violations (PPE)."
+    },
+    {
+      "id": "speed-optimized-ultra-fast",
+      "label": "Speed-Optimized (Ultra-Fast)",
+      "rationale": "Uses lightweight base models (e.g., YOLOv8n) with minimal post-processing. Ideal for real-time high-density tracking."
+    },
+    {
+      "id": "adaptive-tiering",
+      "label": "Adaptive Tiering",
+      "rationale": "Dynamically switches between models based on CPU/GPU load or priority of the monitored zone."
+    }
+  ],
+  "selection_rationale": "For safety-critical applications like PPE detection, accuracy-optimized models with pose-awareness are preferred to minimize false negatives.",
+  "rules": [
+    "Always use Pose Estimation (YOLO-Pose) when detection depends on human orientation.",
+    "Standardize on ONNX or TensorRT for low-latency inference on edge/cloud devices.",
+    "Implement model warm-up sequences to avoid first-frame latency."
+  ]
+}

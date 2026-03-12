@@ -1,0 +1,25 @@
+{
+  "id": "deployment-resilience-strategy",
+  "label": "Deployment Resilience Strategy",
+  "category": "platform-delivery",
+  "level": "standard",
+  "description": "Strategies to ensure build and runtime stability, especially for heavy dependencies like AI models and external databases.",
+  "options": [
+    {
+      "id": "fail-fast-build",
+      "label": "Fail-Fast Build",
+      "rationale": "Build fails immediately if any asset (model, DB connect) is missing. Safe but can block deployments for minor issues."
+    },
+    {
+      "id": "hybrid-fallback-build",
+      "label": "Hybrid Fallback Build",
+      "rationale": "Build attempts to fetch assets with retries and verifies network connectivity. If non-critical assets (AI models) fail, it logs warnings and defers loading to runtime."
+    }
+  ],
+  "selection_rationale": "A hybrid fallback approach ensures that temporary network issues during build don't completely block CI/CD pipelines for critical fixes.",
+  "rules": [
+    "Include network connectivity (Ping/DNS) and DB reachability tests in the build scripts.",
+    "Implement retry logic with backoff for heavy asset downloads (Models/Weights).",
+    "Ensure the application can gracefully handle 'Missing Asset' errors at runtime (Lazy Loading)."
+  ]
+}

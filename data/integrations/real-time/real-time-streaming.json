@@ -1,0 +1,30 @@
+{
+  "id": "real-time-streaming",
+  "label": "Real-time Data Streaming",
+  "category": "real-time",
+  "level": "detail",
+  "description": "Choosing the protocol for live data updates and interactive features.",
+  "options": [
+    {
+      "id": "http-polling",
+      "label": "Short/Long Polling",
+      "rationale": "Easy to implement, high overhead, not truly real-time."
+    },
+    {
+      "id": "server-sent-events",
+      "label": "Server-Sent Events (SSE)",
+      "rationale": "Uni-directional streaming, lighter than WebSockets, handles reconnects natively."
+    },
+    {
+      "id": "websockets-standard",
+      "label": "WebSockets (Standard)",
+      "rationale": "Bi-directional, low-latency. Best for highly interactive applications (logs, chats)."
+    }
+  ],
+  "selection_rationale": "WebSockets are preferred for applications requiring bi-directional low-latency communication like real-time logs.",
+  "rules": [
+    "Implement heartbeats to keep connections alive.",
+    "Use a robust hook (e.g., use-websocket) for React integration.",
+    "Ensure graceful fallback for environments blocking WS."
+  ]
+}

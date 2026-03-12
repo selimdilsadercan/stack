@@ -1,0 +1,30 @@
+{
+  "id": "network-socket-optimization",
+  "label": "Network Socket Optimization",
+  "category": "performance",
+  "level": "detail",
+  "description": "Low-level socket configurations to reduce latency and improve throughput for time-critical requests.",
+  "options": [
+    {
+      "id": "standard-http",
+      "label": "Standard HTTP (Defaults)",
+      "rationale": "Sufficient for most general-purpose applications without extreme latency requirements."
+    },
+    {
+      "id": "tcp-nodelay-quickack",
+      "label": "TCP_NODELAY + QUICKACK",
+      "rationale": "Disables Nagle algorithm and delayed ACKs. Essential for reducing RTT by 5-15ms in high-frequency request patterns."
+    },
+    {
+      "id": "socket-prewarming",
+      "label": "Socket Pre-warming (Connection Heating)",
+      "rationale": "Ensures TCP/TLS handshake is completed before the critical request is sent, avoiding high initial latency."
+    }
+  ],
+  "selection_rationale": "TCP_NODELAY is prioritized for performance-critical engines to ensure immediate packet transmission.",
+  "rules": [
+    "Disable Nagle's algorithm for small, time-sensitive payloads.",
+    "Use persistent sessions to avoid repeated TLS handshakes.",
+    "On Linux, consider TCP_QUICKACK for even lower latency."
+  ]
+}

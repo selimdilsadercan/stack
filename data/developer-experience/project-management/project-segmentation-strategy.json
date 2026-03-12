@@ -1,0 +1,25 @@
+{
+  "id": "project-segmentation-strategy",
+  "label": "Project Segmentation Strategy",
+  "category": "project-management",
+  "level": "standard",
+  "description": "The logical and physical separation of customer-facing content (Landing) from operational tools (Dashboard/App).",
+  "options": [
+    {
+      "id": "monolithic-unified-app",
+      "label": "Monolithic Unified App",
+      "rationale": "Landing and App live in the same project. High dependency coupling, but easier to manage single deployments."
+    },
+    {
+      "id": "decoupled-landing-and-app",
+      "label": "Decoupled Landing & App",
+      "rationale": "Landing is a separate sub-project (e.g., optimized for SEO). Dashboard is a separate sub-project (e.g., optimized for state handling)."
+    }
+  ],
+  "selection_rationale": "Decoupling landing and app allows for independent scaling, different SEO strategies, and reduced bundle size for each part.",
+  "rules": [
+    "Maintain a shared design system or CSS tokens to ensure visual consistency.",
+    "Deploy them on different subdomains or use a reverse proxy to route /app to the dashboard.",
+    "Use separate versioning if they evolve at different speeds."
+  ]
+}

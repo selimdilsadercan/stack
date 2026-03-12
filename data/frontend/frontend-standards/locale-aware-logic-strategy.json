@@ -1,0 +1,25 @@
+{
+  "id": "locale-aware-logic-strategy",
+  "label": "Locale-Aware Logic Strategy",
+  "category": "frontend-standards",
+  "level": "detail",
+  "description": "Handling language-specific rules (casing, sorting, date formats) within application logic.",
+  "options": [
+    {
+      "id": "standard-js-casing",
+      "label": "Standard JS Casing (Default)",
+      "rationale": "Sufficient for English (US/UK) but fails for specific markers like Turkish 'İ/i' or 'I/ı'."
+    },
+    {
+      "id": "locale-aware-methods",
+      "label": "Locale-Aware Methods (Intl/toLocale)",
+      "rationale": "Correctly handles regional linguistic rules using .toLocaleUpperCase('tr-TR') or Intl.Collator."
+    }
+  ],
+  "selection_rationale": "Locale-aware methods are mandatory for multi-language or non-English dominant applications to ensure correct data processing.",
+  "rules": [
+    "Always specify a locale tag (e.g., 'tr-TR') when using toLocaleUpperCase/LowerCase.",
+    "Use Intl.Collator for alphabetizing lists in local languages.",
+    "Avoid regex for letter validation in non-English contexts unless using Unicode flags."
+  ]
+}

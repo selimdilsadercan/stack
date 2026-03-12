@@ -1,0 +1,30 @@
+{
+  "id": "timing-accuracy-strategy",
+  "label": "Timing Accuracy Strategy",
+  "category": "performance",
+  "level": "detail",
+  "description": "Strategies for achieving millisecond-level precision in distributed systems.",
+  "options": [
+    {
+      "id": "system-clock",
+      "label": "Local System Clock",
+      "rationale": "Simple but prone to clock drift and synchronization issues across servers."
+    },
+    {
+      "id": "ntp-calibration",
+      "label": "Active NTP Calibration",
+      "rationale": "Uses ntplib to calculate offset between the system and a reliable time server (Google/NTP Pool)."
+    },
+    {
+      "id": "linear-regression-trend",
+      "label": "Linear Regression Trend Prediction",
+      "rationale": "Predicts future clock offsets based on historical drift data, ensuring sub-5ms accuracy during bursts."
+    }
+  ],
+  "selection_rationale": "NTP Calibration combined with regression-based prediction is essential for high-frequency trading or registration engines.",
+  "rules": [
+    "Perform periodic 'warm-up' calibrations to establish a baseline.",
+    "Reject outlier measurements that deviate significantly from the predicted trend.",
+    "Use high-precision timers (perf_counter) for interval measurements."
+  ]
+}
