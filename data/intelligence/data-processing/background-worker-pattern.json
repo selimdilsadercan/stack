@@ -1,0 +1,23 @@
+{
+  "id": "background-worker-pattern",
+  "label": "Heavy-Duty Background Worker Pattern",
+  "category": "data-processing",
+  "level": "standard",
+  "pillar": "intelligence",
+  "description": "Strategy for executing long-running, CPU-intensive data analysis or AI jobs.",
+  "options": [
+    {
+      "id": "poll-based-claim",
+      "label": "Poll-Based Job Claim (Worker-Initiated)",
+      "description": "Independent workers poll the backend for waiting jobs and claim them via atomic status updates.",
+      "selection_rationale": "High decoupling. Workers can scale independently of the main API server.",
+      "rules": ["Implement job expiration/timeout to prevent stuck processing.", "Use a 'claimed' status to avoid duplicate processing."]
+    },
+    {
+      "id": "event-driven-trigger",
+      "label": "Event-Driven Trigger (Push-Initiated)",
+      "description": "Backend pushes jobs to workers via message brokers or webhooks.",
+      "rules": ["Ensure idempotent processing for retried events."]
+    }
+  ]
+}

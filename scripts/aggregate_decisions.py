@@ -12,8 +12,12 @@ def aggregate_decisions(data_path):
 
     for root, dirs, files in os.walk(data_path):
         for file in files:
-            if file.endswith('.json'):
+            if file.endswith('.json') and file != 'catalog_summary.json':
                 file_path = os.path.join(root, file)
+                # Get the pillar (first folder after data_path)
+                rel_path = os.path.relpath(root, data_path)
+                pillar = rel_path.split(os.sep)[0] if rel_path != "." else "root"
+                
                 try:
                     with open(file_path, 'r', encoding='utf-8') as f:
                         decision = json.load(f)
@@ -30,6 +34,7 @@ def aggregate_decisions(data_path):
                             "id": decision.get('id'),
                             "label": decision.get('label'),
                             "level": decision.get('level', 'standard'),
+                            "pillar": pillar,
                             "options": [
                                 {"id": opt['id'], "label": opt['label']} 
                                 for opt in decision.get('options', [])

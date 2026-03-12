@@ -1,0 +1,28 @@
+{
+  "id": "ai-coding-assistant",
+  "label": "AI Coding Assistant Strategy",
+  "category": "setup-and-tools",
+  "level": "standard",
+  "description": "The AI tool used to accelerate development and provide pair-programming support.",
+  "options": [
+    {
+      "id": "github-copilot",
+      "label": "GitHub Copilot",
+      "description": "Standard autocomplete and chat within the IDE.",
+      "rules": ["Enable project context for accurate suggestions."]
+    },
+    {
+      "id": "cursor-ai-native",
+      "label": "Cursor (Native AI)",
+      "description": "Using Cursor's built-in Claude/GPT models with codebase context.",
+      "selection_rationale": "Unbeatable context awareness and agent-like capabilities.",
+      "rules": ["Regularly update indexing for new files."]
+    },
+    {
+      "id": "cline-roo-code",
+      "label": "Cline / Roo Code (Agentic)",
+      "description": "Open-source agentic assistants that can run terminal commands and edit files.",
+      "rules": ["Provide clear task descriptions.", "Verify terminal command outputs."]
+    }
+  ]
+}

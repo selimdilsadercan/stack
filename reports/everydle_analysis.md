@@ -1,35 +1,51 @@
 # Project Architecture Report: Everydle
 
-This document analyzes the **Everydle** project against the standard Decision Catalog defined in the system.
+This document analyzes the **Everydle** project against the standard Decision Catalog.
 
-## 📊 Complete Architectural Fingerprint (24/24 Decision Nodes)
+## 🏗️ Core Foundational Choices
+*The pillars of the project. Changing these requires a rebuild.*
 
 | Category | Decision Node | Selected Option | Evidence / Source |
 | :--- | :--- | :--- | :--- |
-| **Analytics** | Product Analytics Strategy | `google-analytics` + `posthog` | `layout.tsx`, `package.json` |
-| **Auth** | Authentication Strategy | `managed-provider` (Firebase) | `auth.ts`, `AuthProvider.tsx` |
-| **Auth** | Identity Mapping Strategy | `internal-uuid-mapping` | `auth.ts` -> Firebase UID to UUID |
+| **Frontend** | Core Build Tool | `nextjs` | `next.config.js` |
 | **Backend** | Backend Cloud Framework | `encore` | `encore.service.ts` |
-| **Backend** | Business Logic Execution | `database-layer-heavy` | Heavy use of `supabase.rpc()` |
-| **Business** | In-App Monetization | `revenuecat-capacitor` | `package.json`, `revenuecat.ts` |
+| **Auth** | Authentication Strategy | `managed-provider` (Firebase) | `auth.ts` |
+| **Infrastructure** | Workspace Layout | `monorepo-distributed` | Project directories |
+| **Platform** | Cross-Platform Mobile | `capacitor` | `capacitor.config.ts` |
+
+---
+
+## 🏛️ Standard Architectural Patterns
+*The blueprint of the implementation. Defines how features are built.*
+
+| Category | Decision Node | Selected Option | Evidence / Source |
+| :--- | :--- | :--- | :--- |
+| **Frontend** | Routing System | `app-router` | `frontend/app` structure |
+| **Backend** | Business Logic Execution | `database-layer-heavy` | Extensive `supabase.rpc()` |
 | **Data Layer** | Database Access Pattern | `hybrid-rpc-sdk` | `supabase.ts`, `user.ts` |
-| **Data Layer** | Offline Capability Strategy | `local-first-manager` | `offlineManager.ts` |
 | **Data Layer** | Real-time Data Sync Engine | `convex` | `ConvexClientProvider.tsx` |
 | **Data Layer** | Server State Management | `hybrid-sync-query` | Convex + TanStack Query |
-| **Frontend** | Component Granularity | `local-helpers` | `page.tsx` helper functions |
-| **Frontend** | Core Build Tool | `nextjs` | `package.json` |
-| **Frontend** | Routing System | `app-router` | `frontend/app` structure |
+| **Auth** | Identity Mapping Strategy | `internal-uuid-mapping` | Firebase UID to UUID |
+| **Infrastructure** | Monorepo Orchestration | `turborepo` | `turbo.json` |
+| **Security** | Access Control Paradigm | `resource-ownership-validation`| `validateUserAccess()` |
+
+---
+
+## 🎨 Implementation & Specific Details
+*Tooling and UX enhancements. Can be swapped with lower effort.*
+
+| Category | Decision Node | Selected Option | Evidence / Source |
+| :--- | :--- | :--- | :--- |
+| **Analytics** | Product Analytics Strategy | `google-analytics` + `posthog` | `layout.tsx` |
+| **Frontend** | Component Granularity | `local-helpers` | `page.tsx` helpers |
 | **Frontend** | Routing Error Strategy | `hierarchical-error-loading` | `error.tsx` boundaries |
-| **Frontend** | Shared Resource Strategy | `pure-app-dir` | Lib/Components outside `app/` |
+| **Frontend** | Shared Resource Strategy | `pure-app-dir` | Externalized lib/components |
+| **Business** | In-App Monetization | `revenuecat-capacitor` | `revenuecat.ts` |
 | **Infrastructure** | Env Management Automation | `env-switch-script` | `switch-env.ts` |
 | **Infrastructure** | Remote Maintenance | `maintenance-guard-component`| `MaintenanceGuard.tsx` |
-| **Infrastructure** | Monorepo Orchestration | `turborepo` | `turbo.json` |
-| **Infrastructure** | Workspace Layout | `monorepo-distributed` | Multi-service directories |
-| **Platform** | Cross-Platform Mobile | `capacitor` | `capacitor.config.ts` |
 | **Platform** | Mobile OTA Strategy | `managed-ota` | `Capgo` integration |
-| **Security** | Access Control Paradigm | `resource-ownership-validation`| `validateUserAccess()` |
-| **UI Exp** | Animation Motion Engine | `framer-motion` | `package.json` |
-| **UI Exp** | UI Feedback & Notifications | `react-hot-toast` | `Toaster` in layout |
+| **UI Experience** | Animation Motion Engine | `framer-motion` | `package.json` |
+| **UI Experience** | UI Feedback & Notifications | `react-hot-toast` | `Toaster` in layout |
 
 ---
 
@@ -46,16 +62,7 @@ The project combines **Supabase** (for heavy relational data) with **Convex** (f
 *   **Implementation:** `ConvexClientProvider` in `RootLayout`.
 
 ### 3. Identity Decoupling
-Authentication is managed via Firebase, but Everydle maintains its own internal identity system.
-*   **Logic:** External tokens are mapped to internal UUIDs during the `authHandler` phase in Encore.
-*   **Safety:** The `validateUserAccess` helper ensures cross-user data manipulation is impossible.
+Authentication is managed via Firebase, but Everydle maintains its own internal identity system mapping external tokens to internal UUIDs.
 
 ### 4. Enterprise-Grade Delivery
-The project is built for scale with **Turborepo** managing the monorepo tasks and **Capgo** handling over-the-air updates for the mobile app, bypassing store review delays.
-
----
-
-## 🛠 Suggestions for New Decision Nodes (Discovered in Everydle)
-*   **Real-time Provider:** Convex vs. WebSockets.
-*   **Payment Gateway:** RevenueCat vs. Custom StoreKit.
-*   **Deployment Pipeline:** Encore Managed vs. Vercel/Self-hosted.
+The project uses **Turborepo** for workspace management and **Capgo** for Over-The-Air updates, ensuring high delivery speed.

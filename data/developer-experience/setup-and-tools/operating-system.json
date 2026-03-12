@@ -1,0 +1,27 @@
+{
+  "id": "operating-system",
+  "label": "Primary Development Operating System",
+  "category": "setup-and-tools",
+  "level": "standard",
+  "description": "The OS used for local development, which affects command compatibility and shell availability.",
+  "options": [
+    {
+      "id": "windows-pwsh",
+      "label": "Windows (PowerShell/pwsh)",
+      "description": "Development on Windows with PowerShell core.",
+      "rules": ["Always use full paths with backslashes in script logic.", "Use PowerShell specific commands like New-Item."]
+    },
+    {
+      "id": "macos",
+      "label": "macOS",
+      "description": "Unix-based Apple ecosystem.",
+      "rules": ["Standard Bash/Zsh syntax.", "Use Homebrew for package management."]
+    },
+    {
+      "id": "linux-ubuntu",
+      "label": "Linux (Ubuntu/Debian)",
+      "description": "Pure Linux environment, often closest to production containers.",
+      "rules": ["Use apt for package management.", "Standard Unix permissions apply."]
+    }
+  ]
+}

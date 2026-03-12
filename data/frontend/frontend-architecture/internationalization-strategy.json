@@ -1,0 +1,26 @@
+{
+  "id": "internationalization-strategy",
+  "label": "Internationalization (i18n) Strategy",
+  "category": "frontend-architecture",
+  "level": "standard",
+  "description": "How the application handles multiple languages and cultural formats.",
+  "options": [
+    {
+      "id": "custom-context-i18n",
+      "label": "Custom React Context i18n",
+      "description": "Building a locale provider and using JSON message files manually.",
+      "selection_rationale": "High control, no library overhead, and easy to integrate with custom storage or native bridges.",
+      "rules": [
+        "Create a 'LocaleContext' at the root.",
+        "Store translation JSONs in a 'messages/' or 'i18n/' folder.",
+        "Implement a 'useI18n' hook for accessing translations."
+      ]
+    },
+    {
+      "id": "next-intl",
+      "label": "Next-intl (Framework Optimized)",
+      "description": "Using Next.js specialized i18n library with middleware support.",
+      "rules": ["Follow the App Router localized folder structure ([locale])."]
+    }
+  ]
+}

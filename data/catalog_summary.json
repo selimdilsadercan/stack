@@ -1,66 +1,17 @@
 {
   "metadata": {
     "total_categories": 11,
-    "total_decisions": 25
+    "total_decisions": 28
   },
   "categories": {
-    "unknown": {
-      "id": "unknown",
-      "decisions": [
-        {
-          "id": null,
-          "label": null,
-          "level": "standard",
-          "options": []
-        }
-      ]
-    },
-    "analytics-tracking": {
-      "id": "analytics-tracking",
-      "decisions": [
-        {
-          "id": "product-analytics-strategy",
-          "label": "Product Analytics & Event Tracking",
-          "level": "detail",
-          "options": [
-            {
-              "id": "posthog",
-              "label": "PostHog"
-            },
-            {
-              "id": "google-analytics",
-              "label": "Google Analytics 4"
-            }
-          ]
-        }
-      ]
-    },
     "authentication": {
       "id": "authentication",
       "decisions": [
         {
-          "id": "authentication-strategy",
-          "label": "Authentication & Identity Strategy",
-          "level": "core",
-          "options": [
-            {
-              "id": "managed-provider",
-              "label": "Managed Provider (BaaS)"
-            },
-            {
-              "id": "framework-native-auth",
-              "label": "Framework Native (Auth.js / Next-Auth)"
-            },
-            {
-              "id": "custom-backend-auth",
-              "label": "Custom Backend (JWT / Sessions)"
-            }
-          ]
-        },
-        {
           "id": "identity-mapping-strategy",
           "label": "Identity Mapping & Internal ID Strategy",
           "level": "standard",
+          "pillar": "backend",
           "options": [
             {
               "id": "direct-external-id",
@@ -78,24 +29,10 @@
       "id": "backend-standards",
       "decisions": [
         {
-          "id": "backend-cloud-framework",
-          "label": "Modern Backend / Cloud Framework",
-          "level": "core",
-          "options": [
-            {
-              "id": "encore",
-              "label": "Encore.ts"
-            },
-            {
-              "id": "traditional-node",
-              "label": "Traditional Node.js (Express/FastAPI)"
-            }
-          ]
-        },
-        {
           "id": "logic-execution-layer",
           "label": "Business Logic Execution Layer",
           "level": "standard",
+          "pillar": "backend",
           "options": [
             {
               "id": "application-layer-heavy",
@@ -116,6 +53,7 @@
           "id": "in-app-monetization",
           "label": "In-App Monetization & Payments",
           "level": "detail",
+          "pillar": "backend",
           "options": [
             {
               "id": "revenuecat-capacitor",
@@ -136,6 +74,7 @@
           "id": "database-access-pattern",
           "label": "Database Access & Interaction Pattern",
           "level": "standard",
+          "pillar": "backend",
           "options": [
             {
               "id": "orm-abstraction",
@@ -152,24 +91,10 @@
           ]
         },
         {
-          "id": "offline-capability-strategy",
-          "label": "Offline & Data Persistence Strategy",
-          "level": "detail",
-          "options": [
-            {
-              "id": "local-first-manager",
-              "label": "Custom Offline Manager"
-            },
-            {
-              "id": "online-only",
-              "label": "Online Only (Standard)"
-            }
-          ]
-        },
-        {
           "id": "realtime-sync-layer",
           "label": "Real-time Data Sync Engine",
           "level": "standard",
+          "pillar": "backend",
           "options": [
             {
               "id": "convex",
@@ -182,9 +107,26 @@
           ]
         },
         {
+          "id": "offline-capability-strategy",
+          "label": "Offline & Data Persistence Strategy",
+          "level": "detail",
+          "pillar": "frontend",
+          "options": [
+            {
+              "id": "local-first-manager",
+              "label": "Custom Offline Manager"
+            },
+            {
+              "id": "online-only",
+              "label": "Online Only (Standard)"
+            }
+          ]
+        },
+        {
           "id": "server-state-management",
           "label": "Server State & Querying Strategy",
           "level": "standard",
+          "pillar": "frontend",
           "options": [
             {
               "id": "tanstack-query",
@@ -198,190 +140,6 @@
         }
       ]
     },
-    "frontend-architecture": {
-      "id": "frontend-architecture",
-      "decisions": [
-        {
-          "id": "component-granularity",
-          "label": "Component Atomicity & Seeding",
-          "level": "detail",
-          "options": [
-            {
-              "id": "local-helpers",
-              "label": "In-Page Helper Functions (Single File)"
-            },
-            {
-              "id": "atomic-design",
-              "label": "Atomic Design (Strict Files)"
-            }
-          ]
-        },
-        {
-          "id": "core-framework",
-          "label": "Core Build Tool / Framework",
-          "level": "core",
-          "options": [
-            {
-              "id": "nextjs",
-              "label": "Next.js"
-            },
-            {
-              "id": "vite",
-              "label": "Vite + React"
-            }
-          ]
-        },
-        {
-          "id": "nextjs-router",
-          "label": "Next.js Routing System",
-          "level": "standard",
-          "options": [
-            {
-              "id": "app-router",
-              "label": "App Router (React Server Components)"
-            },
-            {
-              "id": "pages-router",
-              "label": "Pages Router"
-            }
-          ]
-        },
-        {
-          "id": "routing-error-handling",
-          "label": "Next.js Routing Error Strategy",
-          "level": "detail",
-          "options": [
-            {
-              "id": "hierarchical-error-loading",
-              "label": "Hierarchical Boundary (error.tsx/loading.tsx)"
-            },
-            {
-              "id": "catch-all-global",
-              "label": "Root-only Error Handling"
-            }
-          ]
-        },
-        {
-          "id": "sharing-strategy",
-          "label": "Shared Resource Organization",
-          "level": "detail",
-          "options": [
-            {
-              "id": "pure-app-dir",
-              "label": "Externalized (Clean App Dir)"
-            },
-            {
-              "id": "internalized",
-              "label": "Internalized (All-in-App)"
-            }
-          ]
-        }
-      ]
-    },
-    "infrastructure-strategy": {
-      "id": "infrastructure-strategy",
-      "decisions": [
-        {
-          "id": "env-management-automation",
-          "label": "Environment Management Automation",
-          "level": "detail",
-          "options": [
-            {
-              "id": "env-switch-script",
-              "label": "Environment Switching Scripts"
-            },
-            {
-              "id": "manual-env",
-              "label": "Manual .env Management"
-            }
-          ]
-        },
-        {
-          "id": "maintenance-safety-layer",
-          "label": "Remote Maintenance & Kill Switch",
-          "level": "detail",
-          "options": [
-            {
-              "id": "maintenance-guard-component",
-              "label": "Global Maintenance Guard"
-            },
-            {
-              "id": "manual-dns-block",
-              "label": "DNS/Server-side Blocking"
-            }
-          ]
-        },
-        {
-          "id": "monorepo-orchestration",
-          "label": "Monorepo Task & Workspace Orchestration",
-          "level": "standard",
-          "options": [
-            {
-              "id": "turborepo",
-              "label": "Turborepo"
-            },
-            {
-              "id": "nx",
-              "label": "Nx"
-            }
-          ]
-        },
-        {
-          "id": "workspace-layout",
-          "label": "Workspace & Service Layout Strategy",
-          "level": "core",
-          "options": [
-            {
-              "id": "monolith",
-              "label": "Monolith"
-            },
-            {
-              "id": "monorepo-distributed",
-              "label": "Monorepo (Microservices/Distributed)"
-            },
-            {
-              "id": "polyrepo-microservices",
-              "label": "Polyrepo (Isolated Microservices)"
-            }
-          ]
-        }
-      ]
-    },
-    "platform-delivery": {
-      "id": "platform-delivery",
-      "decisions": [
-        {
-          "id": "mobile-platform-strategy",
-          "label": "Cross-Platform Mobile Strategy",
-          "level": "core",
-          "options": [
-            {
-              "id": "capacitor",
-              "label": "Capacitor (Web-to-Native)"
-            },
-            {
-              "id": "react-native-standalone",
-              "label": "React Native (Standalone)"
-            }
-          ]
-        },
-        {
-          "id": "ota-update-strategy",
-          "label": "Mobile OTA (Over-The-Air) Update Strategy",
-          "level": "detail",
-          "options": [
-            {
-              "id": "managed-ota",
-              "label": "Managed OTA (e.g., Capgo / Expo Updates)"
-            },
-            {
-              "id": "store-only",
-              "label": "Store Review Only"
-            }
-          ]
-        }
-      ]
-    },
     "security-standards": {
       "id": "security-standards",
       "decisions": [
@@ -389,6 +147,7 @@
           "id": "access-control-paradigm",
           "label": "Authorization & Access Control Paradigm",
           "level": "standard",
+          "pillar": "backend",
           "options": [
             {
               "id": "resource-ownership-validation",
@@ -406,6 +165,291 @@
         }
       ]
     },
+    "infrastructure-strategy": {
+      "id": "infrastructure-strategy",
+      "decisions": [
+        {
+          "id": "maintenance-safety-layer",
+          "label": "Remote Maintenance & Kill Switch",
+          "level": "detail",
+          "pillar": "backend",
+          "options": [
+            {
+              "id": "maintenance-guard-component",
+              "label": "Global Maintenance Guard"
+            },
+            {
+              "id": "manual-dns-block",
+              "label": "DNS/Server-side Blocking"
+            }
+          ]
+        },
+        {
+          "id": "env-management-automation",
+          "label": "Environment Management Automation",
+          "level": "detail",
+          "pillar": "infrastructure",
+          "options": [
+            {
+              "id": "env-switch-script",
+              "label": "Environment Switching Scripts"
+            },
+            {
+              "id": "manual-env",
+              "label": "Manual .env Management"
+            }
+          ]
+        },
+        {
+          "id": "monorepo-orchestration",
+          "label": "Monorepo Task & Workspace Orchestration",
+          "level": "standard",
+          "pillar": "infrastructure",
+          "options": [
+            {
+              "id": "turborepo",
+              "label": "Turborepo"
+            },
+            {
+              "id": "nx",
+              "label": "Nx"
+            }
+          ]
+        },
+        {
+          "id": "workspace-layout",
+          "label": "Workspace & Service Layout Strategy",
+          "level": "core",
+          "pillar": "infrastructure",
+          "options": [
+            {
+              "id": "monolith",
+              "label": "Monolith"
+            },
+            {
+              "id": "monorepo-distributed",
+              "label": "Monorepo (Microservices/Distributed)"
+            },
+            {
+              "id": "polyrepo-microservices",
+              "label": "Polyrepo (Isolated Microservices)"
+            }
+          ]
+        }
+      ]
+    },
+    "setup-and-tools": {
+      "id": "setup-and-tools",
+      "decisions": [
+        {
+          "id": "ai-coding-assistant",
+          "label": "AI Coding Assistant Strategy",
+          "level": "standard",
+          "pillar": "developer-experience",
+          "options": [
+            {
+              "id": "github-copilot",
+              "label": "GitHub Copilot"
+            },
+            {
+              "id": "cursor-ai-native",
+              "label": "Cursor (Native AI)"
+            },
+            {
+              "id": "cline-roo-code",
+              "label": "Cline / Roo Code (Agentic)"
+            }
+          ]
+        },
+        {
+          "id": "operating-system",
+          "label": "Primary Development Operating System",
+          "level": "standard",
+          "pillar": "developer-experience",
+          "options": [
+            {
+              "id": "windows-pwsh",
+              "label": "Windows (PowerShell/pwsh)"
+            },
+            {
+              "id": "macos",
+              "label": "macOS"
+            },
+            {
+              "id": "linux-ubuntu",
+              "label": "Linux (Ubuntu/Debian)"
+            }
+          ]
+        },
+        {
+          "id": "primary-ide",
+          "label": "Primary IDE / Editor",
+          "level": "standard",
+          "pillar": "developer-experience",
+          "options": [
+            {
+              "id": "vscode",
+              "label": "Visual Studio Code"
+            },
+            {
+              "id": "cursor",
+              "label": "Cursor (AI-First IDE)"
+            },
+            {
+              "id": "jetbrains",
+              "label": "JetBrains (WebStorm/IntelliJ)"
+            }
+          ]
+        }
+      ]
+    },
+    "source-control": {
+      "id": "source-control",
+      "decisions": [
+        {
+          "id": "git-workflow-strategy",
+          "label": "Git Workflow & Review Strategy",
+          "level": "standard",
+          "pillar": "developer-experience",
+          "options": [
+            {
+              "id": "github-pr-trunk",
+              "label": "GitHub + Trunk-based (via PRs)"
+            },
+            {
+              "id": "git-flow",
+              "label": "GitFlow (Strict)"
+            },
+            {
+              "id": "conventional-commits",
+              "label": "Conventional Commits"
+            }
+          ]
+        }
+      ]
+    },
+    "frontend-architecture": {
+      "id": "frontend-architecture",
+      "decisions": [
+        {
+          "id": "core-framework",
+          "label": "Core Build Tool / Framework",
+          "level": "core",
+          "pillar": "frontend",
+          "options": [
+            {
+              "id": "nextjs",
+              "label": "Next.js"
+            },
+            {
+              "id": "vite",
+              "label": "Vite + React"
+            }
+          ]
+        },
+        {
+          "id": "internationalization-strategy",
+          "label": "Internationalization (i18n) Strategy",
+          "level": "standard",
+          "pillar": "frontend",
+          "options": [
+            {
+              "id": "custom-context-i18n",
+              "label": "Custom React Context i18n"
+            },
+            {
+              "id": "next-intl",
+              "label": "Next-intl (Framework Optimized)"
+            }
+          ]
+        },
+        {
+          "id": "nextjs-router",
+          "label": "Next.js Routing System",
+          "level": "standard",
+          "pillar": "frontend",
+          "options": [
+            {
+              "id": "app-router",
+              "label": "App Router (React Server Components)"
+            },
+            {
+              "id": "pages-router",
+              "label": "Pages Router"
+            }
+          ]
+        },
+        {
+          "id": "routing-error-handling",
+          "label": "Next.js Routing Error Strategy",
+          "level": "detail",
+          "pillar": "frontend",
+          "options": [
+            {
+              "id": "hierarchical-error-loading",
+              "label": "Hierarchical Boundary (error.tsx/loading.tsx)"
+            },
+            {
+              "id": "catch-all-global",
+              "label": "Root-only Error Handling"
+            }
+          ]
+        },
+        {
+          "id": "sharing-strategy",
+          "label": "Shared Resource Organization",
+          "level": "detail",
+          "pillar": "frontend",
+          "options": [
+            {
+              "id": "pure-app-dir",
+              "label": "Externalized (Clean App Dir)"
+            },
+            {
+              "id": "internalized",
+              "label": "Internalized (All-in-App)"
+            }
+          ]
+        }
+      ]
+    },
+    "platform-delivery": {
+      "id": "platform-delivery",
+      "decisions": [
+        {
+          "id": "mobile-platform-strategy",
+          "label": "Cross-Platform Mobile Strategy",
+          "level": "core",
+          "pillar": "frontend",
+          "options": [
+            {
+              "id": "capacitor",
+              "label": "Capacitor (Web-to-Native)"
+            },
+            {
+              "id": "react-native-standalone",
+              "label": "React Native (Standalone)"
+            }
+          ]
+        },
+        {
+          "id": "ota-update-strategy",
+          "label": "Mobile OTA (Over-The-Air) Update Strategy",
+          "level": "detail",
+          "pillar": "frontend",
+          "options": [
+            {
+              "id": "managed-ota",
+              "label": "Managed OTA (e.g., Capgo / Expo Updates)"
+            },
+            {
+              "id": "store-only",
+              "label": "Store Review Only"
+            }
+          ]
+        }
+      ]
+    },
     "ui-experience": {
       "id": "ui-experience",
       "decisions": [
@@ -413,6 +457,7 @@
           "id": "animation-motion-engine",
           "label": "Web & Mobile Animation Engine",
           "level": "detail",
+          "pillar": "frontend",
           "options": [
             {
               "id": "framer-motion",
@@ -425,9 +470,54 @@
           ]
         },
         {
+          "id": "content-rendering-engine",
+          "label": "Dynamic Content Rendering",
+          "level": "detail",
+          "pillar": "frontend",
+          "options": [
+            {
+              "id": "react-markdown",
+              "label": "React Markdown"
+            }
+          ]
+        },
+        {
+          "id": "data-visualization-library",
+          "label": "Data Visualization & Charts",
+          "level": "detail",
+          "pillar": "frontend",
+          "options": [
+            {
+              "id": "recharts",
+              "label": "Recharts (Composable)"
+            },
+            {
+              "id": "chart-js",
+              "label": "Chart.js"
+            }
+          ]
+        },
+        {
+          "id": "icon-library",
+          "label": "Primary Icon Set",
+          "level": "detail",
+          "pillar": "frontend",
+          "options": [
+            {
+              "id": "lucide-react",
+              "label": "Lucide React"
+            },
+            {
+              "id": "phosphor-icons",
+              "label": "Phosphor Icons"
+            }
+          ]
+        },
+        {
           "id": "vocal-ui-feedback",
           "label": "UI Feedback & Notifications",
           "level": "detail",
+          "pillar": "frontend",
           "options": [
             {
               "id": "react-hot-toast",

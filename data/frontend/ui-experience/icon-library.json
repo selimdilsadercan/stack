@@ -1,0 +1,25 @@
+{
+  "id": "icon-library",
+  "label": "Primary Icon Set",
+  "category": "ui-experience",
+  "level": "detail",
+  "description": "The library used for consistent iconography across the application.",
+  "options": [
+    {
+      "id": "lucide-react",
+      "label": "Lucide React",
+      "description": "Modern, lightweight, and clean stroke-based icons.",
+      "rules": ["Import only necessary icons to keep bundle size small."]
+    },
+    {
+      "id": "phosphor-icons",
+      "label": "Phosphor Icons",
+      "description": "A flexible icon family with multiple weights (thin, light, bold, fill).",
+      "selection_rationale": "Provides a distinct, premium look with deep customization via weights.",
+      "rules": [
+        "Use a consistent weight across the entire app.",
+        "Leverage the @phosphor-icons/react package for SSR support."
+      ]
+    }
+  ]
+}

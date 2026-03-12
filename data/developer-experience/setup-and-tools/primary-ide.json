@@ -1,0 +1,31 @@
+{
+  "id": "primary-ide",
+  "label": "Primary IDE / Editor",
+  "category": "setup-and-tools",
+  "level": "standard",
+  "description": "The main environment for writing and managing code.",
+  "options": [
+    {
+      "id": "vscode",
+      "label": "Visual Studio Code",
+      "description": "The industry standard, highly extensible editor.",
+      "rules": ["Maintain shared .vscode/settings.json for the project.", "Use recommended extensions list."]
+    },
+    {
+      "id": "cursor",
+      "label": "Cursor (AI-First IDE)",
+      "description": "A VS Code fork optimized for AI pair programming.",
+      "selection_rationale": "Deep codebase indexing (Composer/Chat) and native AI multi-file edits.",
+      "rules": [
+        "Index the entire project for best AI context.",
+        "Use rules.md to guide the AI behavior."
+      ]
+    },
+    {
+      "id": "jetbrains",
+      "label": "JetBrains (WebStorm/IntelliJ)",
+      "description": "Powerful, feature-rich IDEs with deep static analysis.",
+      "rules": ["Configure shared code style templates."]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "content-rendering-engine",
+  "label": "Dynamic Content Rendering",
+  "category": "ui-experience",
+  "level": "detail",
+  "description": "How the app transforms and displays dynamic text like Markdown or HTML.",
+  "options": [
+    {
+      "id": "react-markdown",
+      "label": "React Markdown",
+      "description": "Renders Markdown content as pure React components.",
+      "selection_rationale": "Secure (no dangerouslySetInnerHTML) and highly customizable with custom components.",
+      "rules": [
+        "Use remark-gfm for Github Flavored Markdown support.",
+        "Apply Tailwind Typography (prose) for consistent styling."
+      ]
+    }
+  ]
+}

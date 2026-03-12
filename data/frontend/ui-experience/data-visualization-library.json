@@ -1,0 +1,25 @@
+{
+  "id": "data-visualization-library",
+  "label": "Data Visualization & Charts",
+  "category": "ui-experience",
+  "level": "detail",
+  "description": "The tool used for rendering charts, graphs, and complex data visualizations.",
+  "options": [
+    {
+      "id": "recharts",
+      "label": "Recharts (Composable)",
+      "description": "A composable charting library built on React components.",
+      "selection_rationale": "Easy to style with CSS, very 'React-way' of doing things, and broad community support.",
+      "rules": [
+        "Wrap charts in ResponsiveContainer for fluid layouts.",
+        "Use custom Tooltip and Axis components to match project branding."
+      ]
+    },
+    {
+      "id": "chart-js",
+      "label": "Chart.js",
+      "description": "Canvas-based simple yet flexible charting library.",
+      "rules": ["Use react-chartjs-2 wrapper."]
+    }
+  ]
+}

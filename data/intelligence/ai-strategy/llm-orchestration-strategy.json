@@ -1,0 +1,23 @@
+{
+  "id": "llm-orchestration-strategy",
+  "label": "LLM Orchestration & Execution Strategy",
+  "category": "ai-strategy",
+  "level": "standard",
+  "pillar": "intelligence",
+  "description": "Determines how the system manages calls to Large Language Models and handles fallbacks.",
+  "options": [
+    {
+      "id": "rule-based-fallback",
+      "label": "Hybrid: Rule-Based + LLM Fallback",
+      "description": "System first attempts a fast, deterministic rule-based evaluation. LLM is only called if complexity thresholds are met or as a validator.",
+      "selection_rationale": "Used in Iklim project to save costs and ensure system reliability during API outages.",
+      "rules": ["Define clear triggers for LLM escalation.", "Implement local scoring logic in Python/TS."]
+    },
+    {
+      "id": "pure-llm-chain",
+      "label": "Pure LLM Chaining",
+      "description": "All evaluations are handled via model chains (e.g., LangChain/LangGraph).",
+      "rules": ["Implement retry logic with exponential backoff.", "Use diverse models for validation."]
+    }
+  ]
+}

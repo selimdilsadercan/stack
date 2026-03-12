@@ -1,0 +1,35 @@
+{
+  "id": "git-workflow-strategy",
+  "label": "Git Workflow & Review Strategy",
+  "category": "source-control",
+  "level": "standard",
+  "description": "How the code is managed, branched, and reviewed within the team/project.",
+  "options": [
+    {
+      "id": "github-pr-trunk",
+      "label": "GitHub + Trunk-based (via PRs)",
+      "description": "Short-lived branches merged into main via Pull Requests.",
+      "selection_rationale": "Perfect for small-to-medium teams with fast delivery needs. Native GitHub automation (Actions) integration.",
+      "rules": [
+        "No direct push to 'main'.",
+        "PRs must pass CI checks before merge.",
+        "Use 'squash and merge' to keep main history clean."
+      ]
+    },
+    {
+      "id": "git-flow",
+      "label": "GitFlow (Strict)",
+      "description": "Formal branching model with 'develop', 'release', and 'hotfix' branches.",
+      "rules": ["Follow strict GitFlow branching conventions.", "Main is only for production releases."]
+    },
+    {
+      "id": "conventional-commits",
+      "label": "Conventional Commits",
+      "description": "A specification for adding human and machine readable meaning to commit messages (feat, fix, docs).",
+      "rules": [
+        "Commits must follow: <type>[optional scope]: <description>",
+        "Example: 'feat(auth): add google provider'"
+      ]
+    }
+  ]
+}
