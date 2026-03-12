@@ -1,0 +1,36 @@
+{
+  "id": "access-control-paradigm",
+  "label": "Authorization & Access Control Paradigm",
+  "category": "security-standards",
+  "level": "standard",
+  "description": "The logic and patterns used to gate access to resources.",
+  "options": [
+    {
+      "id": "resource-ownership-validation",
+      "label": "Explicit Ownership Validation",
+      "description": "Using helper functions or middleware to verify the user owns the specific resource being accessed.",
+      "selection_rationale": "Prevents ID-guessing attacks (IDOR) and ensures absolute data privacy at the application level.",
+      "rules": [
+        "Implement a 'validateUserAccess(targetId)' helper.",
+        "Call the helper at the start of any authenticated API that takes a userId as a parameter.",
+        "Throw high-priority permission errors (403) immediately on mismatch."
+      ]
+    },
+    {
+      "id": "rbac-database-check",
+      "label": "Role-Based Access Control (RBAC)",
+      "description": "Storing user roles (user, admin, editor) in the database and checking them during request handling.",
+      "rules": [
+        "Maintain a 'role' column in the users table.",
+        "Use an 'isAdmin' or 'hasRole' helper that performs a DB lookup.",
+        "Restrict administrative endpoints strictly using these helpers."
+      ]
+    },
+    {
+      "id": "rls-heavy-auth",
+      "label": "Database-Level Security (RLS)",
+      "description": "Relying purely on Postgres Row Level Security to gate data access.",
+      "rules": ["Pass the user's ID as a session variable to the DB.", "Define restrictive RLS policies for every table."]
+    }
+  ]
+}

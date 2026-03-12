@@ -1,0 +1,21 @@
+{
+  "id": "nextjs-router",
+  "label": "Next.js Routing System",
+  "category": "frontend-architecture",
+  "level": "standard",
+  "dependsOn": { "id": "core-framework", "value": "nextjs" },
+  "options": [
+    {
+      "id": "app-router",
+      "label": "App Router (React Server Components)",
+      "description": "The modern standard for Next.js, focused on RSC.",
+      "rules": ["Prefer Server Components by default", "Use loading.tsx and error.tsx for every route"]
+    },
+    {
+      "id": "pages-router",
+      "label": "Pages Router",
+      "description": "Traditional file-based routing.",
+      "rules": ["Maximize GetStaticProps usage", "Organize components by page folder"]
+    }
+  ]
+}

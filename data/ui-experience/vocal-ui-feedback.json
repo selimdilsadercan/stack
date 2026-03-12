@@ -1,0 +1,25 @@
+{
+  "id": "vocal-ui-feedback",
+  "label": "UI Feedback & Notifications",
+  "category": "ui-experience",
+  "level": "detail",
+  "description": "How to inform the user about actions and results.",
+  "options": [
+    {
+      "id": "react-hot-toast",
+      "label": "React Hot Toast",
+      "description": "Lightweight, customizable notifications for React.",
+      "selection_rationale": "Zero config, great accessibility, and fits modern minimalist aesthetics.",
+      "rules": [
+        "Limit visible toasts to 3 to avoid clutter.",
+        "Use 'toast.promise' for async action feedback (loading -> success/error)."
+      ]
+    },
+    {
+      "id": "sonner",
+      "label": "Sonner",
+      "description": "An opinionated toast component for React, often used with Shadcn.",
+      "rules": ["Use for sophisticated stacked notifications"]
+    }
+  ]
+}

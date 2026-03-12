@@ -1,0 +1,31 @@
+{
+  "id": "logic-execution-layer",
+  "label": "Business Logic Execution Layer",
+  "category": "backend-standards",
+  "level": "standard",
+  "description": "Where the primary business logic and data processing occur.",
+  "options": [
+    {
+      "id": "application-layer-heavy",
+      "label": "Application Layer (Service-based)",
+      "description": "Logic lives in the backend code (Node, Go, Python). The database is used only for persistence.",
+      "selection_rationale": "High testability, easier debugging, and platform independence.",
+      "rules": [
+        "Use an ORM or Query Builder in the application code.",
+        "Keep database schemas simple and logic-free.",
+        "Perform complex validations in the service layer."
+      ]
+    },
+    {
+      "id": "database-layer-heavy",
+      "label": "Database Layer (RPC / Stored Procedures)",
+      "description": "Logic lives inside the database as SQL/PLpgSQL functions (e.g., Supabase RPC).",
+      "selection_rationale": "Extreme performance (zero network lag between logic and data), centralized logic for multiple clients, and ACID compliance for complex operations.",
+      "rules": [
+        "Call database logic via RPC from a lightweight gateway layer.",
+        "Maintain SQL versioning and migrations strictly.",
+        "Keep the application layer as a shallow orchestration proxy."
+      ]
+    }
+  ]
+}

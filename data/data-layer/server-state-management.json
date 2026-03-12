@@ -1,0 +1,30 @@
+{
+  "id": "server-state-management",
+  "label": "Server State & Querying Strategy",
+  "category": "data-layer",
+  "level": "standard",
+  "description": "How to handle asynchronous data fetching, caching, and synchronization.",
+  "options": [
+    {
+      "id": "tanstack-query",
+      "label": "TanStack Query (React Query)",
+      "description": "Asynchronous state management for TS/JS.",
+      "selection_rationale": "Powerful caching, background updates, and automated retries for standard REST/GraphQL APIs.",
+      "rules": [
+        "Use query keys consistently for cache invalidation.",
+        "Prefer 'useSuspenseQuery' for React 19+ apps.",
+        "Implement proper 'staleTime' and 'gcTime' configurations."
+      ]
+    },
+    {
+      "id": "hybrid-sync-query",
+      "label": "Hybrid (Convex + TanStack Query)",
+      "description": "Combining real-time sync with traditional async querying.",
+      "selection_rationale": "Use Convex for real-time multiplayer states and TanStack Query for traditional API data.",
+      "rules": [
+        "Use Convex for fast-changing global state.",
+        "Use TanStack Query for static or paginated external data."
+      ]
+    }
+  ]
+}

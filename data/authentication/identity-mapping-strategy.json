@@ -1,0 +1,27 @@
+{
+  "id": "identity-mapping-strategy",
+  "label": "Identity Mapping & Internal ID Strategy",
+  "category": "authentication",
+  "level": "standard",
+  "description": "How external authentication identities are linked to internal application entities.",
+  "options": [
+    {
+      "id": "direct-external-id",
+      "label": "Direct External IDs",
+      "description": "Use the external provider's ID (e.g., Firebase UID, Clerk ID) everywhere in the database.",
+      "selection_rationale": "Simple, no lookup required, faster initial development.",
+      "rules": ["Store the provider's ID as the primary key/foreign key in all user-related tables."]
+    },
+    {
+      "id": "internal-uuid-mapping",
+      "label": "Internal UUID Mapping (De-duplicated)",
+      "description": "Map external IDs to an internal system UUID during the authentication handshake.",
+      "selection_rationale": "Allows switching auth providers without migrating entire database foreign keys. Keeps the internal identity system stable and clean.",
+      "rules": [
+        "Create a mapping table/RPC to link external_id to internal_id.",
+        "The Auth Handler must resolve the internal UUID before passing it to the service layers.",
+        "All business logic must only know and use the internal UUID."
+      ]
+    }
+  ]
+}

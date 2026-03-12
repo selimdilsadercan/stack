@@ -1,0 +1,36 @@
+{
+  "id": "database-access-pattern",
+  "label": "Database Access & Interaction Pattern",
+  "category": "data-layer",
+  "level": "standard",
+  "description": "The methodology used by the application to interact with the storage layer.",
+  "options": [
+    {
+      "id": "orm-abstraction",
+      "label": "ORM Abstraction (Prisma / SQLAlchemy)",
+      "description": "Using a high-level Object-Relational Mapper.",
+      "rules": ["Define models in code-first or schema-first approach.", "Leverage automated migrations."]
+    },
+    {
+      "id": "baas-direct-access",
+      "label": "BaaS Direct Client (Supabase / Firebase SDK)",
+      "description": "Using client SDKs provided by Backend-as-a-Service platforms.",
+      "selection_rationale": "Fast development and built-in security rules (RLS).",
+      "rules": [
+        "Configure Row Level Security (RLS) for all tables.",
+        "Use the SDK's fluent API (`.from().select()`) for simple reads/writes."
+      ]
+    },
+    {
+      "id": "hybrid-rpc-sdk",
+      "label": "Hybrid RPC + BaaS SDK",
+      "description": "Using SDKs for simple tasks and RPC (Remote Procedure Calls) for heavy logic.",
+      "selection_rationale": "Combines SDK developer velocity with the power and safety of server-side stored procedures.",
+      "rules": [
+        "Use SDK for simple single-row CRUD.",
+        "Offload multi-table transactions and complex game logic to Database RPCs.",
+        "Keep API keys securely managed (e.g., via Encore secrets)."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "id": "realtime-sync-layer",
+  "label": "Real-time Data Sync Engine",
+  "category": "data-layer",
+  "level": "standard",
+  "description": "Managed service for real-time data persistence and synchronization.",
+  "options": [
+    {
+      "id": "convex",
+      "label": "Convex",
+      "description": "A backend-as-a-service for managing real-time data and server functions.",
+      "selection_rationale": "Automatic reactivity, typed schema, and zero-config caching.",
+      "rules": [
+        "Store schema and functions in a 'convex/' directory.",
+        "Use 'useQuery' and 'useMutation' hooks for frontend sync.",
+        "Strictly define table schemas in convex/schema.ts."
+      ],
+      "structure_impact": {
+        "frontend": ["convex/"]
+      }
+    },
+    {
+      "id": "traditional-sql-ws",
+      "label": "Traditional SQL + WebSockets",
+      "description": "Self-managed database and synchronization logic.",
+      "rules": [
+        "Manage DB migrations manually or via ORM.",
+        "Implement Socket.io or native WebSockets for real-time features."
+      ]
+    }
+  ]
+}

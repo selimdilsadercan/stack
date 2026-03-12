@@ -1,0 +1,26 @@
+{
+  "id": "maintenance-safety-layer",
+  "label": "Remote Maintenance & Kill Switch",
+  "category": "infrastructure-strategy",
+  "level": "detail",
+  "description": "How to remotely disable the app or show a maintenance screen.",
+  "options": [
+    {
+      "id": "maintenance-guard-component",
+      "label": "Global Maintenance Guard",
+      "description": "A top-level wrapper component that listens to a remote flag to block access.",
+      "selection_rationale": "Allows stopping the app instantly during database migrations or critical outages without a new build.",
+      "rules": [
+        "Implement a 'MaintenanceGuard' component in RootLayout.",
+        "Fetch the maintenance status from a fast config store (e.g., Convex, Redis, or PostHog flags).",
+        "Provide a clear, branded maintenance message to users."
+      ]
+    },
+    {
+      "id": "manual-dns-block",
+      "label": "DNS/Server-side Blocking",
+      "description": "Shutting down the server or redirecting traffic at the load balancer level.",
+      "rules": ["Generic 503 error page."]
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "id": "sharing-strategy",
+  "label": "Shared Resource Organization",
+  "category": "frontend-architecture",
+  "level": "detail",
+  "description": "Where do components, lib, and hooks live relationally to routes?",
+  "options": [
+    {
+      "id": "pure-app-dir",
+      "label": "Externalized (Clean App Dir)",
+      "selection_rationale": "Keeps the routing hierarchy zero-noise.",
+      "rules": [
+        "The app/ directory must ONLY contain pages and layouts.",
+        "Global /components and /lib must live at the root (monorepo style).",
+        "Project logic is decoupled from routing."
+      ],
+      "structure_impact": {
+        "root": ["app", "components", "lib", "hooks", "styles"]
+      }
+    },
+    {
+      "id": "internalized",
+      "label": "Internalized (All-in-App)",
+      "selection_rationale": "Colocation of concerns for smaller projects.",
+      "rules": [
+        "Store everything inside the app folder.",
+        "Components are placed next to the routes that use them."
+      ],
+      "structure_impact": {
+        "app": ["(routes)", "_components", "_lib"]
+      }
+    }
+  ]
+}

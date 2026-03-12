@@ -1,0 +1,445 @@
+{
+  "metadata": {
+    "total_categories": 11,
+    "total_decisions": 25
+  },
+  "categories": {
+    "unknown": {
+      "id": "unknown",
+      "decisions": [
+        {
+          "id": null,
+          "label": null,
+          "level": "standard",
+          "options": []
+        }
+      ]
+    },
+    "analytics-tracking": {
+      "id": "analytics-tracking",
+      "decisions": [
+        {
+          "id": "product-analytics-strategy",
+          "label": "Product Analytics & Event Tracking",
+          "level": "detail",
+          "options": [
+            {
+              "id": "posthog",
+              "label": "PostHog"
+            },
+            {
+              "id": "google-analytics",
+              "label": "Google Analytics 4"
+            }
+          ]
+        }
+      ]
+    },
+    "authentication": {
+      "id": "authentication",
+      "decisions": [
+        {
+          "id": "authentication-strategy",
+          "label": "Authentication & Identity Strategy",
+          "level": "core",
+          "options": [
+            {
+              "id": "managed-provider",
+              "label": "Managed Provider (BaaS)"
+            },
+            {
+              "id": "framework-native-auth",
+              "label": "Framework Native (Auth.js / Next-Auth)"
+            },
+            {
+              "id": "custom-backend-auth",
+              "label": "Custom Backend (JWT / Sessions)"
+            }
+          ]
+        },
+        {
+          "id": "identity-mapping-strategy",
+          "label": "Identity Mapping & Internal ID Strategy",
+          "level": "standard",
+          "options": [
+            {
+              "id": "direct-external-id",
+              "label": "Direct External IDs"
+            },
+            {
+              "id": "internal-uuid-mapping",
+              "label": "Internal UUID Mapping (De-duplicated)"
+            }
+          ]
+        }
+      ]
+    },
+    "backend-standards": {
+      "id": "backend-standards",
+      "decisions": [
+        {
+          "id": "backend-cloud-framework",
+          "label": "Modern Backend / Cloud Framework",
+          "level": "core",
+          "options": [
+            {
+              "id": "encore",
+              "label": "Encore.ts"
+            },
+            {
+              "id": "traditional-node",
+              "label": "Traditional Node.js (Express/FastAPI)"
+            }
+          ]
+        },
+        {
+          "id": "logic-execution-layer",
+          "label": "Business Logic Execution Layer",
+          "level": "standard",
+          "options": [
+            {
+              "id": "application-layer-heavy",
+              "label": "Application Layer (Service-based)"
+            },
+            {
+              "id": "database-layer-heavy",
+              "label": "Database Layer (RPC / Stored Procedures)"
+            }
+          ]
+        }
+      ]
+    },
+    "business-logic": {
+      "id": "business-logic",
+      "decisions": [
+        {
+          "id": "in-app-monetization",
+          "label": "In-App Monetization & Payments",
+          "level": "detail",
+          "options": [
+            {
+              "id": "revenuecat-capacitor",
+              "label": "RevenueCat (Subscriptions)"
+            },
+            {
+              "id": "admob-ads",
+              "label": "AdMob (Advertisements)"
+            }
+          ]
+        }
+      ]
+    },
+    "data-layer": {
+      "id": "data-layer",
+      "decisions": [
+        {
+          "id": "database-access-pattern",
+          "label": "Database Access & Interaction Pattern",
+          "level": "standard",
+          "options": [
+            {
+              "id": "orm-abstraction",
+              "label": "ORM Abstraction (Prisma / SQLAlchemy)"
+            },
+            {
+              "id": "baas-direct-access",
+              "label": "BaaS Direct Client (Supabase / Firebase SDK)"
+            },
+            {
+              "id": "hybrid-rpc-sdk",
+              "label": "Hybrid RPC + BaaS SDK"
+            }
+          ]
+        },
+        {
+          "id": "offline-capability-strategy",
+          "label": "Offline & Data Persistence Strategy",
+          "level": "detail",
+          "options": [
+            {
+              "id": "local-first-manager",
+              "label": "Custom Offline Manager"
+            },
+            {
+              "id": "online-only",
+              "label": "Online Only (Standard)"
+            }
+          ]
+        },
+        {
+          "id": "realtime-sync-layer",
+          "label": "Real-time Data Sync Engine",
+          "level": "standard",
+          "options": [
+            {
+              "id": "convex",
+              "label": "Convex"
+            },
+            {
+              "id": "traditional-sql-ws",
+              "label": "Traditional SQL + WebSockets"
+            }
+          ]
+        },
+        {
+          "id": "server-state-management",
+          "label": "Server State & Querying Strategy",
+          "level": "standard",
+          "options": [
+            {
+              "id": "tanstack-query",
+              "label": "TanStack Query (React Query)"
+            },
+            {
+              "id": "hybrid-sync-query",
+              "label": "Hybrid (Convex + TanStack Query)"
+            }
+          ]
+        }
+      ]
+    },
+    "frontend-architecture": {
+      "id": "frontend-architecture",
+      "decisions": [
+        {
+          "id": "component-granularity",
+          "label": "Component Atomicity & Seeding",
+          "level": "detail",
+          "options": [
+            {
+              "id": "local-helpers",
+              "label": "In-Page Helper Functions (Single File)"
+            },
+            {
+              "id": "atomic-design",
+              "label": "Atomic Design (Strict Files)"
+            }
+          ]
+        },
+        {
+          "id": "core-framework",
+          "label": "Core Build Tool / Framework",
+          "level": "core",
+          "options": [
+            {
+              "id": "nextjs",
+              "label": "Next.js"
+            },
+            {
+              "id": "vite",
+              "label": "Vite + React"
+            }
+          ]
+        },
+        {
+          "id": "nextjs-router",
+          "label": "Next.js Routing System",
+          "level": "standard",
+          "options": [
+            {
+              "id": "app-router",
+              "label": "App Router (React Server Components)"
+            },
+            {
+              "id": "pages-router",
+              "label": "Pages Router"
+            }
+          ]
+        },
+        {
+          "id": "routing-error-handling",
+          "label": "Next.js Routing Error Strategy",
+          "level": "detail",
+          "options": [
+            {
+              "id": "hierarchical-error-loading",
+              "label": "Hierarchical Boundary (error.tsx/loading.tsx)"
+            },
+            {
+              "id": "catch-all-global",
+              "label": "Root-only Error Handling"
+            }
+          ]
+        },
+        {
+          "id": "sharing-strategy",
+          "label": "Shared Resource Organization",
+          "level": "detail",
+          "options": [
+            {
+              "id": "pure-app-dir",
+              "label": "Externalized (Clean App Dir)"
+            },
+            {
+              "id": "internalized",
+              "label": "Internalized (All-in-App)"
+            }
+          ]
+        }
+      ]
+    },
+    "infrastructure-strategy": {
+      "id": "infrastructure-strategy",
+      "decisions": [
+        {
+          "id": "env-management-automation",
+          "label": "Environment Management Automation",
+          "level": "detail",
+          "options": [
+            {
+              "id": "env-switch-script",
+              "label": "Environment Switching Scripts"
+            },
+            {
+              "id": "manual-env",
+              "label": "Manual .env Management"
+            }
+          ]
+        },
+        {
+          "id": "maintenance-safety-layer",
+          "label": "Remote Maintenance & Kill Switch",
+          "level": "detail",
+          "options": [
+            {
+              "id": "maintenance-guard-component",
+              "label": "Global Maintenance Guard"
+            },
+            {
+              "id": "manual-dns-block",
+              "label": "DNS/Server-side Blocking"
+            }
+          ]
+        },
+        {
+          "id": "monorepo-orchestration",
+          "label": "Monorepo Task & Workspace Orchestration",
+          "level": "standard",
+          "options": [
+            {
+              "id": "turborepo",
+              "label": "Turborepo"
+            },
+            {
+              "id": "nx",
+              "label": "Nx"
+            }
+          ]
+        },
+        {
+          "id": "workspace-layout",
+          "label": "Workspace & Service Layout Strategy",
+          "level": "core",
+          "options": [
+            {
+              "id": "monolith",
+              "label": "Monolith"
+            },
+            {
+              "id": "monorepo-distributed",
+              "label": "Monorepo (Microservices/Distributed)"
+            },
+            {
+              "id": "polyrepo-microservices",
+              "label": "Polyrepo (Isolated Microservices)"
+            }
+          ]
+        }
+      ]
+    },
+    "platform-delivery": {
+      "id": "platform-delivery",
+      "decisions": [
+        {
+          "id": "mobile-platform-strategy",
+          "label": "Cross-Platform Mobile Strategy",
+          "level": "core",
+          "options": [
+            {
+              "id": "capacitor",
+              "label": "Capacitor (Web-to-Native)"
+            },
+            {
+              "id": "react-native-standalone",
+              "label": "React Native (Standalone)"
+            }
+          ]
+        },
+        {
+          "id": "ota-update-strategy",
+          "label": "Mobile OTA (Over-The-Air) Update Strategy",
+          "level": "detail",
+          "options": [
+            {
+              "id": "managed-ota",
+              "label": "Managed OTA (e.g., Capgo / Expo Updates)"
+            },
+            {
+              "id": "store-only",
+              "label": "Store Review Only"
+            }
+          ]
+        }
+      ]
+    },
+    "security-standards": {
+      "id": "security-standards",
+      "decisions": [
+        {
+          "id": "access-control-paradigm",
+          "label": "Authorization & Access Control Paradigm",
+          "level": "standard",
+          "options": [
+            {
+              "id": "resource-ownership-validation",
+              "label": "Explicit Ownership Validation"
+            },
+            {
+              "id": "rbac-database-check",
+              "label": "Role-Based Access Control (RBAC)"
+            },
+            {
+              "id": "rls-heavy-auth",
+              "label": "Database-Level Security (RLS)"
+            }
+          ]
+        }
+      ]
+    },
+    "ui-experience": {
+      "id": "ui-experience",
+      "decisions": [
+        {
+          "id": "animation-motion-engine",
+          "label": "Web & Mobile Animation Engine",
+          "level": "detail",
+          "options": [
+            {
+              "id": "framer-motion",
+              "label": "Framer Motion"
+            },
+            {
+              "id": "gsap",
+              "label": "GSAP (GreenSock)"
+            }
+          ]
+        },
+        {
+          "id": "vocal-ui-feedback",
+          "label": "UI Feedback & Notifications",
+          "level": "detail",
+          "options": [
+            {
+              "id": "react-hot-toast",
+              "label": "React Hot Toast"
+            },
+            {
+              "id": "sonner",
+              "label": "Sonner"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

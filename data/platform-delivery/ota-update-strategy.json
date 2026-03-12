@@ -1,0 +1,26 @@
+{
+  "id": "ota-update-strategy",
+  "label": "Mobile OTA (Over-The-Air) Update Strategy",
+  "category": "platform-delivery",
+  "level": "detail",
+  "description": "How to update the mobile app without going through the App Store review process.",
+  "options": [
+    {
+      "id": "managed-ota",
+      "label": "Managed OTA (e.g., Capgo / Expo Updates)",
+      "description": "Pushing JS/Web updates directly to user devices.",
+      "selection_rationale": "Allows fixing critical bugs or updating UI instantly without waiting for store approval.",
+      "rules": [
+        "Include an 'ota-build' script in the CI/CD pipeline.",
+        "Implement a version increment logic (increment-version.ts).",
+        "Monitor update health through a dedicated dashboard (PostHog/Capgo)."
+      ]
+    },
+    {
+      "id": "store-only",
+      "label": "Store Review Only",
+      "description": "Every update must go through the official Apple/Google review process.",
+      "rules": ["Plan for 24-48h delay for critical bug fixes."]
+    }
+  ]
+}

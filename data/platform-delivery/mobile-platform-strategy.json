@@ -1,0 +1,32 @@
+{
+  "id": "mobile-platform-strategy",
+  "label": "Cross-Platform Mobile Strategy",
+  "category": "platform-delivery",
+  "level": "core",
+  "description": "How to deliver the web application as a mobile app?",
+  "options": [
+    {
+      "id": "capacitor",
+      "label": "Capacitor (Web-to-Native)",
+      "description": "Wraps Next.js/React app into a native container for iOS/Android.",
+      "selection_rationale": "Single codebase for web and mobile. Use existing web skills and components.",
+      "rules": [
+        "Include android/ and ios/ folders in frontend workspace.",
+        "Use @capacitor/core for native API access (Camera, Push, etc.).",
+        "Maintain a mobile-specific build script (e.g., 'bun run mobile')."
+      ],
+      "structure_impact": {
+        "frontend": ["android/", "ios/", "capacitor.config.ts"]
+      }
+    },
+    {
+      "id": "react-native-standalone",
+      "label": "React Native (Standalone)",
+      "description": "Dedicated native mobile app using React Native.",
+      "rules": [
+        "Separate mobile codebase from web.",
+        "Use shared-logic packages for common business rules."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "id": "offline-capability-strategy",
+  "label": "Offline & Data Persistence Strategy",
+  "category": "data-layer",
+  "level": "detail",
+  "description": "How the application handles network loss and local data persistence.",
+  "options": [
+    {
+      "id": "local-first-manager",
+      "label": "Custom Offline Manager",
+      "description": "A dedicated service to manage offline queues and local storage sync.",
+      "selection_rationale": "Ensures user actions (like game progress) are saved locally and synced when online.",
+      "rules": [
+        "Implement an OfflineManager class to track network status.",
+        "Store pending mutations in IndexedDB or LocalStorage.",
+        "Automatically sync queues upon reconnection."
+      ]
+    },
+    {
+      "id": "online-only",
+      "label": "Online Only (Standard)",
+      "description": "App requires an active connection for most actions.",
+      "rules": ["Show a global 'Offline' banner when connection is lost."]
+    }
+  ]
+}

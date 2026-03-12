@@ -1,0 +1,26 @@
+{
+  "id": "routing-error-handling",
+  "label": "Next.js Routing Error Strategy",
+  "category": "frontend-architecture",
+  "level": "detail",
+  "description": "How to handle errors and loading states within the App Router.",
+  "options": [
+    {
+      "id": "hierarchical-error-loading",
+      "label": "Hierarchical Boundary (error.tsx/loading.tsx)",
+      "description": "Using Next.js built-in file-based boundaries for every route segment.",
+      "selection_rationale": "Prevents the entire page from crashing; only the failing part is isolated.",
+      "rules": [
+        "Create an 'error.tsx' at the root and for each major section.",
+        "Implement a 'global-error.tsx' for the root layout to catch everything.",
+        "Provide a 'Try Again' button in every error boundary."
+      ]
+    },
+    {
+      "id": "catch-all-global",
+      "label": "Root-only Error Handling",
+      "description": "A single error boundary for the entire application.",
+      "rules": ["Keep it simple for small apps."]
+    }
+  ]
+}

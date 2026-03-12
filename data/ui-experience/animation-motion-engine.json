@@ -1,0 +1,26 @@
+{
+  "id": "animation-motion-engine",
+  "label": "Web & Mobile Animation Engine",
+  "category": "ui-experience",
+  "level": "detail",
+  "description": "Orchestrating complex UI transitions and micro-animations.",
+  "options": [
+    {
+      "id": "framer-motion",
+      "label": "Framer Motion",
+      "description": "An open source motion library for React.",
+      "selection_rationale": "High-level declarative syntax, powerful layout animations, and gesture support.",
+      "rules": [
+        "Use AnimatePresence for mount/unmount transitions.",
+        "Leverage 'layout' prop for smooth sibling reordering.",
+        "Prefer CSS transitions for simple hover effects to save performance."
+      ]
+    },
+    {
+      "id": "gsap",
+      "label": "GSAP (GreenSock)",
+      "description": "Professional-grade animation for high-performance requirements.",
+      "rules": ["Manage timelines globally", "Optimize for canvas/SVG intensive apps"]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "backend-cloud-framework",
+  "label": "Modern Backend / Cloud Framework",
+  "category": "backend-standards",
+  "level": "core",
+  "description": "Choice of backend framework for managing services and infrastructure.",
+  "options": [
+    {
+      "id": "encore",
+      "label": "Encore.ts",
+      "description": "Type-safe backend framework for distributed systems and cloud infra.",
+      "selection_rationale": "Automated infrastructure, tracing, and type-safe client generation.",
+      "rules": [
+        "Use 'encore gen client' to keep frontend in sync.",
+        "Define services in separate folders within the backend directory.",
+        "Leverage Encore's built-in Pub/Sub and Cron features."
+      ]
+    },
+    {
+      "id": "traditional-node",
+      "label": "Traditional Node.js (Express/FastAPI)",
+      "description": "Manual infrastructure and routing management.",
+      "rules": [
+        "Manually define API endpoints.",
+        "Use Swagger/OpenAPI for documentation."
+      ]
+    }
+  ]
+}

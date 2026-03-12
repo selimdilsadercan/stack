@@ -1,0 +1,20 @@
+{
+  "id": "core-framework",
+  "label": "Core Build Tool / Framework",
+  "category": "frontend-architecture",
+  "level": "core",
+  "options": [
+    {
+      "id": "nextjs",
+      "label": "Next.js",
+      "description": "Full-stack React framework with SSR/SSG support.",
+      "rules": ["Use Next.js optimization features early", "Standardize environment variables"]
+    },
+    {
+      "id": "vite",
+      "label": "Vite + React",
+      "description": "Client-side build tool for fast SPA development.",
+      "rules": ["Keep build artifacts light", "Use relative path aliases (@/*)"]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "in-app-monetization",
+  "label": "In-App Monetization & Payments",
+  "category": "business-logic",
+  "level": "detail",
+  "description": "Strategy for generating revenue through ads or subscriptions.",
+  "options": [
+    {
+      "id": "revenuecat-capacitor",
+      "label": "RevenueCat (Subscriptions)",
+      "description": "Standard library for cross-platform in-app purchases and subscriptions.",
+      "selection_rationale": "Easily manage App Store and Play Store subscriptions with a single API.",
+      "rules": [
+        "Use RevenueCat UI components for paywalls when possible.",
+        "Always verify receipts on the server side via webhooks.",
+        "Check customer info status before enabling premium features."
+      ]
+    },
+    {
+      "id": "admob-ads",
+      "label": "AdMob (Advertisements)",
+      "description": "Displaying mobile ads to generate revenue.",
+      "rules": [
+        "Implement AdMob User Messaging Platform (UMP) for consent.",
+        "Avoid intrusive ads during critical user flows."
+      ]
+    }
+  ]
+}
