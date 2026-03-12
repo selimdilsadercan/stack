@@ -1,0 +1,29 @@
+{
+  "id": "prompt-source-strategy",
+  "label": "AI Prompt Storage & Source Strategy",
+  "category": "ai-strategy",
+  "level": "standard",
+  "pillar": "intelligence",
+  "options": [
+    {
+      "id": "external-cms-langfuse",
+      "label": "External AI CMS (Langfuse/Helicone)",
+      "rationale": "Separates AI logic from application code. Allows non-technical users to update prompts without redeploying."
+    },
+    {
+      "id": "git-managed-prompts",
+      "label": "Git-Managed Prompts",
+      "rationale": "Prompts are versioned alongside code. Simple to test and deploy using standard CI/CD pipelines."
+    },
+    {
+      "id": "database-stored-prompts",
+      "label": "Database-Stored Prompts",
+      "rationale": "Full control over prompt versioning within the app's own database."
+    }
+  ],
+  "selection_rationale": "An external CMS is used to enable real-time prompt tuning and decoupled experimentation.",
+  "rules": [
+    "Prompts fetched from an external CMS MUST be cached to prevent latency issues.",
+    "Always maintain a 'fallback' prompt in the code in case the external service is unavailable."
+  ]
+}

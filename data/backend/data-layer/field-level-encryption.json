@@ -1,0 +1,29 @@
+{
+  "id": "field-level-encryption",
+  "label": "Database Field-Level Encryption",
+  "category": "data-layer",
+  "level": "standard",
+  "pillar": "backend",
+  "options": [
+    {
+      "id": "aes-gcm-encryption",
+      "label": "AES-GCM Field Encryption",
+      "rationale": "High security for PII (Personally Identifiable Information). Protects data even if the database is compromised."
+    },
+    {
+      "id": "native-pg-crypto",
+      "label": "Native Postgres Encryption (pgcrypto)",
+      "rationale": "Uses database-level functions for encryption. Simpler but keeps keys closer to the data."
+    },
+    {
+      "id": "no-encryption-at-rest",
+      "label": "No Field-Level Encryption",
+      "rationale": "Maximum performance and simplicity. Data is only encrypted at the disk/volume level."
+    }
+  ],
+  "selection_rationale": "AES-GCM is used at the application layer to ensure that sensitive fields like transcripts and customer names are never stored in plaintext.",
+  "rules": [
+    "PII fields MUST be encrypted before being persisted.",
+    "Decryption keys must be managed through a secure environment variable or KMS."
+  ]
+}

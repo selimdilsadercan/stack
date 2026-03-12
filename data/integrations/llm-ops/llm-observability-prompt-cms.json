@@ -1,0 +1,29 @@
+{
+  "id": "llm-observability-prompt-cms",
+  "label": "LLM Observability & Prompt CMS",
+  "category": "llm-ops",
+  "level": "standard",
+  "pillar": "integrations",
+  "options": [
+    {
+      "id": "langfuse",
+      "label": "Langfuse (Open-Source Focused)",
+      "rationale": "Complete suite for tracing, prompt management, and evaluation. Allows decoupled prompt updates without code deployments."
+    },
+    {
+      "id": "helicone",
+      "label": "Helicone",
+      "rationale": "Proxy-based simplicity for tracing and cost monitoring. Very easy and quick integration."
+    },
+    {
+      "id": "custom-tracing-db",
+      "label": "Custom DB Logging",
+      "rationale": "Internal storage for privacy or specific audit needs. Requires significant UI work for visualization."
+    }
+  ],
+  "selection_rationale": "Externalizing prompts to a CMS allows non-developers to tune AI behavior safely.",
+  "rules": [
+    "All LLM calls must be traced with a unique trace ID linked to the user/request.",
+    "System prompts MUST be fetched from the CMS in production."
+  ]
+}

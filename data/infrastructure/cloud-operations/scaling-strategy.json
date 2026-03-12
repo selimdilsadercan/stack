@@ -1,0 +1,29 @@
+{
+  "id": "scaling-strategy",
+  "label": "Workload Auto-Scaling Strategy",
+  "category": "cloud-operations",
+  "level": "standard",
+  "pillar": "infrastructure",
+  "options": [
+    {
+      "id": "target-tracking-scaling",
+      "label": "Target Tracking Scaling (Reactive)",
+      "rationale": "Automatically scale up/down based on a specific metric like CPU (e.g., 70%) or Memory (e.g., 80%). Simple to manage and cost-effective."
+    },
+    {
+      "id": "scheduled-scaling",
+      "label": "Scheduled Scaling (Proactive)",
+      "rationale": "Pre-scale infrastructure at known peak times. Best for predictable traffic spikes."
+    },
+    {
+      "id": "step-scaling",
+      "label": "Step Scaling (Policy-Based)",
+      "rationale": "Increments capacity based on specific alarm values. Provides more granular control than target tracking."
+    }
+  ],
+  "selection_rationale": "Selected to balance system availability with cloud compute costs.",
+  "rules": [
+    "Production services MUST have target tracking scaling enabled for CPU and Memory.",
+    "Scale-out cooldown should be shorter (e.g., 60s) than scale-in (e.g., 300s) to prioritize uptime."
+  ]
+}

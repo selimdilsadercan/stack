@@ -1,0 +1,28 @@
+{
+  "id": "authentication-provider",
+  "label": "Managed Authentication Provider",
+  "category": "authentication",
+  "level": "core",
+  "options": [
+    {
+      "id": "clerk-auth",
+      "label": "Clerk",
+      "rationale": "Complete user management solution with pre-built UI components and seamless multi-tenancy support."
+    },
+    {
+      "id": "supabase-auth",
+      "label": "Supabase Auth",
+      "rationale": "Deeply integrated with Supabase Postgres and RLS. Cost-effective and powerful."
+    },
+    {
+      "id": "firebase-auth",
+      "label": "Firebase Auth",
+      "rationale": "Mature, reliable, and widely used for mobile and web apps."
+    }
+  ],
+  "selection_rationale": "Chosen based on existing ecosystem (BaaS) and need for advanced features like multi-tenant orgs.",
+  "rules": [
+    "Use Clerk for complex multi-organization or B2B SaaS requirements.",
+    "Use Supabase Auth if the project already heavily relies on Supabase database and RLS."
+  ]
+}

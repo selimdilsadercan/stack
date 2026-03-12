@@ -1,0 +1,24 @@
+{
+  "id": "event-messaging-pattern",
+  "label": "Event Messaging & Reliability Pattern",
+  "category": "backend-standards",
+  "level": "standard",
+  "pillar": "backend",
+  "options": [
+    {
+      "id": "transactional-outbox",
+      "label": "Transactional Outbox",
+      "rationale": "Ensures atomicity between database updates and event publishing. Events are first written to the DB in the same transaction as the business logic."
+    },
+    {
+      "id": "direct-publish",
+      "label": "Direct Message Publishing",
+      "rationale": "Simple to implement but risks loss of messages if the publisher fails after the DB commit."
+    }
+  ],
+  "selection_rationale": "The Outbox pattern is essential for high-reliability systems where data consistency between services is critical.",
+  "rules": [
+    "Use outbox patterns for any event that triggers critical downstream actions (e.g., billing, notifications).",
+    "A separate worker process should poll the outbox table and publish events."
+  ]
+}

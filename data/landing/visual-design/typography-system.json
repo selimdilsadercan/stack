@@ -1,0 +1,29 @@
+{
+  "id": "typography-system",
+  "label": "Landing Page Typography System",
+  "category": "visual-design",
+  "level": "standard",
+  "pillar": "landing",
+  "options": [
+    {
+      "id": "google-fonts-optimized",
+      "label": "Google Fonts (Next/Font)",
+      "rationale": "Zero layout shift (CLS) with automated self-hosting via Next.js. Wide variety of modern typefaces."
+    },
+    {
+      "id": "system-font-stack",
+      "label": "Native System Fonts",
+      "rationale": "Ultimate performance. Zero font download time. Matches the operating system's look and feel."
+    },
+    {
+      "id": "custom-premium-typeface",
+      "label": "Custom Premium Fonts (.woff2)",
+      "rationale": "Strongest brand identity. Requires careful optimization for web performance."
+    }
+  ],
+  "selection_rationale": "Typography is 90% of landing page design; selecting fonts that balance performance and aesthetics is key.",
+  "rules": [
+    "Use Variable fonts where possible to reduce font file requests.",
+    "Define a strict hierarchy (Display, Heading, Body) to maintain visual consistency."
+  ]
+}

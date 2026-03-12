@@ -1,0 +1,29 @@
+{
+  "id": "package-manager-choice",
+  "label": "JavaScript Package Manager",
+  "category": "platform-delivery",
+  "level": "standard",
+  "pillar": "frontend",
+  "options": [
+    {
+      "id": "bun-runtime",
+      "label": "Bun",
+      "rationale": "Extremely fast install times and built-in runtimes (test runner, bundler). Dramatically improves CI/CD speed."
+    },
+    {
+      "id": "pnpm-workspace",
+      "label": "pnpm",
+      "rationale": "Efficient disk usage and strict workspace management. Industry standard for large monorepos."
+    },
+    {
+      "id": "npm-legacy",
+      "label": "npm",
+      "rationale": "The default choice with maximum compatibility and zero setup."
+    }
+  ],
+  "selection_rationale": "Bun is selected for its superior speed and modern toolset in a monorepo structure.",
+  "rules": [
+    "Lock files must be committed and never modified manually.",
+    "Use 'bun install' for consistency across development and CI environments."
+  ]
+}

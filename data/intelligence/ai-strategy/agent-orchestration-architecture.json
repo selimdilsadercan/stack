@@ -1,0 +1,28 @@
+{
+  "id": "agent-orchestration-architecture",
+  "label": "AI Agent Orchestration & Workflow Architecture",
+  "category": "ai-strategy",
+  "level": "standard",
+  "options": [
+    {
+      "id": "reconciler-loop",
+      "label": "Reconciler Loop (State Correction)",
+      "rationale": "Inspired by Kubernetes; a continuous loop that observes actual state and acts to reach desired state. Highly resilient to failures."
+    },
+    {
+      "id": "stateless-chain",
+      "label": "Sequential Stateless Chaining",
+      "rationale": "Simple, linear execution of steps. Easy to debug but hard to recover from mid-workflow failures."
+    },
+    {
+      "id": "event-driven-workflow",
+      "label": "Event-Driven Async Workflows",
+      "rationale": "Highly scalable, distributed workflow management using queues like RabbitMQ or Kafka."
+    }
+  ],
+  "selection_rationale": "Chosen based on the complexity and resilience requirements of the agent's tasks.",
+  "rules": [
+    "Use Reconciler Loop for complex, long-running agent tasks that require high reliability.",
+    "Use stateless chaining only for simple, predictable requests."
+  ]
+}

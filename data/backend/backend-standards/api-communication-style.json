@@ -1,0 +1,29 @@
+{
+  "id": "api-communication-style",
+  "label": "API Communication & Type Safety Style",
+  "category": "backend-standards",
+  "level": "standard",
+  "pillar": "backend",
+  "options": [
+    {
+      "id": "type-safe-codegen",
+      "label": "Type-Safe Codegen (Encore / tRPC)",
+      "rationale": "Strongly typed contracts between frontend and backend. Automatically generates client libraries, reducing boilerplate and preventing runtime runtime errors."
+    },
+    {
+      "id": "rest-standard",
+      "label": "REST (Standard OpenApi)",
+      "rationale": "The industry standard for interoperability. Compatible with almost every platform but requires manual documentation (Swagger/OpenAPI)."
+    },
+    {
+      "id": "graphql",
+      "label": "GraphQL",
+      "rationale": "Client-defined data fetching. Excellent for complex frontends with varying data needs, but higher backend complexity."
+    }
+  ],
+  "selection_rationale": "Encore is used to provide a seamless, type-safe developer experience from backend Go code to frontend TypeScript clients.",
+  "rules": [
+    "API contracts must be the source of truth for the frontend.",
+    "Avoid manual typing on the frontend; always use generated types from the backend service."
+  ]
+}

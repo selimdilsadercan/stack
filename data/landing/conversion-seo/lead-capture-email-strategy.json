@@ -1,0 +1,24 @@
+{
+  "id": "lead-capture-email-strategy",
+  "label": "Lead Capture & Email Strategy",
+  "category": "conversion-seo",
+  "level": "standard",
+  "pillar": "landing",
+  "options": [
+    {
+      "id": "resend-transactional",
+      "label": "Resend (Modern Email API)",
+      "rationale": "Fast and easy-to-use email API with React-based email templates (React Email)."
+    },
+    {
+      "id": "sendgrid-traditional",
+      "label": "SendGrid / Mailchimp",
+      "rationale": "Strong deliverability and built-in automation/audience management tools."
+    }
+  ],
+  "selection_rationale": "Resend is selected for its superior developer experience and integration with React Email for landing page contact forms.",
+  "rules": [
+    "All lead capture forms must include honeypot or reCAPTCHA to prevent spam.",
+    "Send an automated 'Thank You' email immediately after a successful form submission."
+  ]
+}

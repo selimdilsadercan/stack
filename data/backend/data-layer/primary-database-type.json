@@ -1,0 +1,29 @@
+{
+  "id": "primary-database-type",
+  "label": "Primary Data Store Strategy",
+  "category": "data-layer",
+  "level": "core",
+  "pillar": "backend",
+  "options": [
+    {
+      "id": "relational-postgres",
+      "label": "Relational (PostgreSQL)",
+      "rationale": "Rock-solid ACID compliance, powerful extensions (PostGIS, pgvector), and excellent scalability for structured data."
+    },
+    {
+      "id": "document-mongodb",
+      "label": "Document-Based (MongoDB)",
+      "rationale": "Schema-less flexibility for rapid prototyping or high-volume unstructured data."
+    },
+    {
+      "id": "new-sql-cockroachdb",
+      "label": "NewSQL (CockroachDB / TiDB)",
+      "rationale": "Provides the consistency of SQL with the global scalability of NoSQL systems."
+    }
+  ],
+  "selection_rationale": "PostgreSQL is the standard for its reliability and the rich ecosystem of extensions like pgvector for AI workloads.",
+  "rules": [
+    "Use migrations for all schema changes; never modify the DB manually in production.",
+    "Utilize indexes strategically for high-frequency query paths."
+  ]
+}

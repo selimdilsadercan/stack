@@ -1,0 +1,29 @@
+{
+  "id": "animation-strategy",
+  "label": "Web Animation & Motion Strategy",
+  "category": "interactions",
+  "level": "standard",
+  "pillar": "landing",
+  "options": [
+    {
+      "id": "framer-motion",
+      "label": "Framer Motion (React-First)",
+      "rationale": "Perfect for React apps. Declarative, easy to sequence, and supports layout animations out of the box."
+    },
+    {
+      "id": "gsap-advanced",
+      "label": "GSAP (High-Performance)",
+      "rationale": "The industry standard for complex, scroll-heavy animations. Maximum performance and control over timelines."
+    },
+    {
+      "id": "css-native-animations",
+      "label": "CSS-Only Animations",
+      "rationale": "Lightest weight option. Best for simple hover effects or basic entrance animations to keep bundle size minimal."
+    }
+  ],
+  "selection_rationale": "Framer Motion is selected for its seamless integration with the React ecosystem and developer productivity.",
+  "rules": [
+    "Animations should enhance the brand feel, not distract the user (avoid over-animation).",
+    "Use 'AnimatePresence' for smooth exit transitions during page navigation."
+  ]
+}

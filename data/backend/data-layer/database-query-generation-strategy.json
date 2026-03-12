@@ -1,0 +1,28 @@
+{
+  "id": "database-query-generation-strategy",
+  "label": "Database Query Generation & Type Safety Strategy",
+  "category": "data-layer",
+  "level": "standard",
+  "options": [
+    {
+      "id": "sql-first-codegen",
+      "label": "SQL-First Code Generation (sqlc)",
+      "rationale": "Write raw SQL, generate type-safe code. Zero runtime overhead and full control over database performance."
+    },
+    {
+      "id": "orm-abstraction",
+      "label": "ORM Abstraction (Prisma / SQLAlchemy)",
+      "rationale": "High developer productivity and database-agnostic code."
+    },
+    {
+      "id": "query-builder-knex",
+      "label": "Programmatic Query Builders (Knex / Kysely)",
+      "rationale": "Flexibility between raw SQL and ORMs with better type safety."
+    }
+  ],
+  "selection_rationale": "Chosen based on the need for performance control versus development speed.",
+  "rules": [
+    "Prefer SQL-first codegen (sqlc) for Go projects where database performance is critical.",
+    "Use ORMs for simple CRUD-heavy applications to maximize velocity."
+  ]
+}

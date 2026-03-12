@@ -1,0 +1,29 @@
+{
+  "id": "analytics-tracking-strategy",
+  "label": "Landing Page Analytics & Tracking",
+  "category": "conversion-seo",
+  "level": "standard",
+  "pillar": "landing",
+  "options": [
+    {
+      "id": "google-tag-manager-v4",
+      "label": "Google Tag Manager / GA4",
+      "rationale": "Industry standard for measuring page views, link clicks, and event triggers. Supported natively by @next/third-parties."
+    },
+    {
+      "id": "plausible-analytics",
+      "label": "Plausible / Fathom (Privacy-First)",
+      "rationale": "Lightweight script with No-Cookie tracking. Great for staying compliant with GDPR/CCPA with zero config."
+    },
+    {
+      "id": "posthog-all-in-one",
+      "label": "PostHog (Product Analytics)",
+      "rationale": "Session recording, heatmaps, and event tracking in one platform. Best for optimizing conversion funnels."
+    }
+  ],
+  "selection_rationale": "Landing pages require precise tracking of marketing performance and user drop-off points.",
+  "rules": [
+    "Always use 'next/third-parties' components for optimized loading of GTM or GA4.",
+    "Implement conversion events for all CTA button clicks."
+  ]
+}

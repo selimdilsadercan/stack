@@ -1,0 +1,24 @@
+{
+  "id": "crm-integration-strategy",
+  "label": "CRM & Customer Data Integration",
+  "category": "crm",
+  "level": "standard",
+  "pillar": "integrations",
+  "options": [
+    {
+      "id": "hubspot-api",
+      "label": "HubSpot",
+      "rationale": "Rich API for syncing deals, contacts, and custom objects. Excellent for sales-led AI agents."
+    },
+    {
+      "id": "salesforce-api",
+      "label": "Salesforce",
+      "rationale": "The enterprise standard for complex workflows and advanced permissions."
+    }
+  ],
+  "selection_rationale": "CRM choice depends on the existing sales/marketing stack of the organization.",
+  "rules": [
+    "Sync sensitive customer data only when necessary.",
+    "Implement robust error handling for external CRM API rate limits."
+  ]
+}

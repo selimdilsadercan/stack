@@ -1,0 +1,24 @@
+{
+  "id": "frontend-internationalization",
+  "label": "Localization (i18n) Strategy",
+  "category": "frontend-standards",
+  "level": "standard",
+  "pillar": "frontend",
+  "options": [
+    {
+      "id": "next-intl-framework",
+      "label": "Next-intl (Framework-Integrated)",
+      "rationale": "Seamless integration with Next.js App Router. Supports server components and provides type-safe translations."
+    },
+    {
+      "id": "react-i18next",
+      "label": "React i18next",
+      "rationale": "The most widely used library for React. Massive ecosystem and features, but can be slightly more complex to setup with RSC."
+    }
+  ],
+  "selection_rationale": "Next-intl is chosen for its native-like performance and deep integration with Next.js structure.",
+  "rules": [
+    "All user-facing strings must be moved to messages.json files.",
+    "Prefer Server Component-based translations for better performance."
+  ]
+}

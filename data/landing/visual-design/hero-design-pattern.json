@@ -1,0 +1,29 @@
+{
+  "id": "hero-design-pattern",
+  "label": "Hero Section Design Pattern",
+  "category": "visual-design",
+  "level": "core",
+  "pillar": "landing",
+  "options": [
+    {
+      "id": "centered-visual-impact",
+      "label": "Centered High-Impact",
+      "rationale": "Focuses all attention on a single value proposition and a clear CTA. Great for clean, minimal brands."
+    },
+    {
+      "id": "split-layout-product-preview",
+      "label": "Split Layout (Text + Preview)",
+      "rationale": "Shows the product mockups or app screenshots immediately alongside the text description. Best for SaaS."
+    },
+    {
+      "id": "abstract-glassmorphism",
+      "label": "Abstract Glassmorphism / 3D",
+      "rationale": "Uses depth, blur, and vibrant colors to create a premium, futuristic aesthetic."
+    }
+  ],
+  "selection_rationale": "Landing pages must WOW the user immediately; selecting a high-impact hero is critical for first impressions.",
+  "rules": [
+    "Always use a H1 tag for the main headline and ensure it's above the fold.",
+    "Include at least one clear, high-contrast Call to Action (CTA) button."
+  ]
+}

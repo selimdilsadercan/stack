@@ -1,0 +1,29 @@
+{
+  "id": "payment-gateway-strategy",
+  "label": "Payment Gateway & Billing Platform",
+  "category": "payments",
+  "level": "core",
+  "pillar": "integrations",
+  "options": [
+    {
+      "id": "stripe",
+      "label": "Stripe (Global Standard)",
+      "rationale": "Comprehensive API, excellent documentation, and built-in subscription management (Stripe Billing)."
+    },
+    {
+      "id": "iyzipay",
+      "label": "iyzipay (Regional Focus - TR)",
+      "rationale": "Local compliance and better rates for Turkish market installments."
+    },
+    {
+      "id": "adyen",
+      "label": "Adyen",
+      "rationale": "Enterprise-grade global scaling with complex multi-region support."
+    }
+  ],
+  "selection_rationale": "Stripe is selected for its developer experience and mature global infrastructure.",
+  "rules": [
+    "Never store credit card information locally; use tokenization.",
+    "Must implement idempotent webhook handlers for payment events."
+  ]
+}

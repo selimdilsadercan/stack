@@ -1,0 +1,29 @@
+{
+  "id": "styling-utility-strategy",
+  "label": "Frontend Styling & Component Strategy",
+  "category": "ui-experience",
+  "level": "standard",
+  "pillar": "frontend",
+  "options": [
+    {
+      "id": "tailwindcss-utility-first",
+      "label": "Tailwind CSS (Utility-First)",
+      "rationale": "Maximum speed of development and high design consistency without writing separate CSS files."
+    },
+    {
+      "id": "css-modules",
+      "label": "CSS Modules",
+      "rationale": "Scoped, traditional CSS. Good for large teams who prefer a strict separation of concerns."
+    },
+    {
+      "id": "component-library-hybrid",
+      "label": "Hybrid (Shadcn + AntD)",
+      "rationale": "Combines the 'copy-paste' flexibility of Shadcn with the robust, complex feature set of Ant Design for data-heavy views."
+    }
+  ],
+  "selection_rationale": "Tailwind CSS v4 is used for layout and micro-styling, while a hybrid of Shadcn and AntD handles UI components.",
+  "rules": [
+    "Prefer Tailwind utility classes over inline styles.",
+    "Use design tokens (colors, spacing) from the tailwind.config for consistency."
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "id": "database-migration-strategy",
+  "label": "Database Schema Migration Strategy",
+  "category": "data-layer",
+  "level": "standard",
+  "pillar": "backend",
+  "options": [
+    {
+      "id": "sql-migrations-versioned",
+      "label": "Versioned SQL Migrations",
+      "rationale": "Explicit control over every schema change. Each migration is a separate .sql file, allowing easy rollbacks and auditing."
+    },
+    {
+      "id": "orm-auto-migration",
+      "label": "ORM Auto-Sync (Prisma/TypeORM)",
+      "rationale": "Automatically synchronizes the DB schema with the code-defined models. Fast for prototyping but less controlled for production."
+    }
+  ],
+  "selection_rationale": "Versioned SQL migrations are used to maintain a clear history of schema evolution and ensure safe deployments.",
+  "rules": [
+    "Schema changes must follow the 'expand and contract' pattern for zero-downtime deployments.",
+    "All migrations must be reviewed by lead engineers before execution."
+  ]
+}

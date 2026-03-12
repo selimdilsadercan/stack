@@ -1,0 +1,28 @@
+{
+  "id": "headless-ui-components",
+  "label": "Headless UI Component Library",
+  "category": "visual-design",
+  "level": "standard",
+  "pillar": "landing",
+  "options": [
+    {
+      "id": "headless-ui-react",
+      "label": "Headless UI (Tailwind Integration)",
+      "rationale": "Completely unstyled, accessible UI components designed to integrate beautifully with Tailwind CSS."
+    },
+    {
+      "id": "radix-primitives",
+      "label": "Radix UI Primitives",
+      "rationale": "Extremely modular and low-level primitives for high-end custom design systems."
+    },
+    {
+      "id": "standard-material-ui",
+      "label": "Material UI / AntD",
+      "rationale": "Pre-styled components. Fast to build, but harder to customize for unique landing page designs."
+    }
+  ],
+  "selection_rationale": "Headless libraries are preferred for landing pages to maintain full control over the visual aesthetic while ensuring accessibility.",
+  "rules": [
+    "Combine Headless UI with Framer Motion for premium-feeling interactive components."
+  ]
+}

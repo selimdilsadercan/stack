@@ -25,6 +25,16 @@
         "Use Convex for fast-changing global state.",
         "Use TanStack Query for static or paginated external data."
       ]
+    },
+    {
+      "id": "zustand-standard",
+      "label": "Zustand (Lightweight Global Store)",
+      "description": "Fast and scalable bare-bones state-management using hooks.",
+      "selection_rationale": "Best for complex UI local-first state and shared cross-component logic without provider boilerplate.",
+      "rules": [
+        "Use selectors to prevent unnecessary re-renders.",
+        "Keep stores modular and focused (e.g., useUserStore, useSettingsStore)."
+      ]
     }
   ]
 }

@@ -1,0 +1,29 @@
+{
+  "id": "backend-language-platform",
+  "label": "Primary Backend Language & Runtime",
+  "category": "backend-standards",
+  "level": "core",
+  "options": [
+    {
+      "id": "go-golang",
+      "label": "Go (Golang)",
+      "rationale": "High performance, excellent concurrency with goroutines, and strong type safety. Ideal for complex orchestration and microservices."
+    },
+    {
+      "id": "node-typescript",
+      "label": "Node.js (TypeScript)",
+      "rationale": "Fast development, shared language with frontend, and massive ecosystem."
+    },
+    {
+      "id": "python-fastapi",
+      "label": "Python (FastAPI/Flask)",
+      "rationale": "Best for AI/ML integration and data processing due to library support."
+    }
+  ],
+  "selection_rationale": "Selected based on the trade-off between execution speed, developer velocity, and domain requirements (e.g., AI vs. High-thruput).",
+  "rules": [
+    "Use Go for CPU-intensive tasks and complex system orchestration.",
+    "Use Node.js for rapid API development and shared logic with frontend.",
+    "Python should be prioritized when deep AI/ML integration is required."
+  ]
+}

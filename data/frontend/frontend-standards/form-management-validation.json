@@ -1,0 +1,24 @@
+{
+  "id": "form-management-validation",
+  "label": "Frontend Form Management & Validation",
+  "category": "frontend-standards",
+  "level": "standard",
+  "pillar": "frontend",
+  "options": [
+    {
+      "id": "react-hook-form-zod",
+      "label": "React Hook Form + Zod",
+      "rationale": "Performant, flexible form state management with powerful, type-safe schema validation."
+    },
+    {
+      "id": "formik-yup",
+      "label": "Formik + Yup",
+      "rationale": "High-level abstractions for forms, widely used but can be heavier on re-renders than Hook Form."
+    }
+  ],
+  "selection_rationale": "React Hook Form provides the best performance for complex forms while Zod ensures strict TypeScript safety for schemas.",
+  "rules": [
+    "Always define a Zod schema for every form to ensure data integrity.",
+    "Use controlled or uncontrolled components based on performance needs, defaulting to Hook Form defaults."
+  ]
+}

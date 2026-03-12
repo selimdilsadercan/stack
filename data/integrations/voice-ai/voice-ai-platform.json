@@ -1,0 +1,29 @@
+{
+  "id": "voice-ai-platform",
+  "label": "Voice AI Orchestration Platform",
+  "category": "voice-ai",
+  "level": "core",
+  "pillar": "integrations",
+  "options": [
+    {
+      "id": "vapi-ai",
+      "label": "Vapi.ai (Managed Voice Pipeline)",
+      "rationale": "High-performance, low-latency managed solution for STT, LLM orchestration, and TTS. Native support for phone numbers and web clients."
+    },
+    {
+      "id": "retell-ai",
+      "label": "Retell AI",
+      "rationale": "Strong focus on conversational flow and low-latency interaction. Specialized for high-quality human-like voices."
+    },
+    {
+      "id": "custom-audio-websocket",
+      "label": "Custom WebSocket (Twilio + Deepgram + OpenAI)",
+      "rationale": "Maximum control over every part of the stack, but significantly higher development and maintenance overhead."
+    }
+  ],
+  "selection_rationale": "Managed platforms reduce complexity in handling audio streams and interruption logic.",
+  "rules": [
+    "Use Vapi for rapid deployment and robust multi-language support.",
+    "Implement HMAC verification for all incoming webhooks from the platform."
+  ]
+}
