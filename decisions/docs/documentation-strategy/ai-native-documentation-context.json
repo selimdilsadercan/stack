@@ -1,0 +1,23 @@
+{
+  "id": "ai-native-documentation-context",
+  "label": "AI-Native Documentation & Contextual Search",
+  "level": "standard",
+  "pillar": "docs",
+  "category": "documentation-strategy",
+  "description": "Dökümantasyonun LLM'ler (ChatGPT, Claude, Cursor) için bir 'context' olarak optimize edilmesi ve döküman içi AI asistanı barındırması.",
+  "rationale": "Geliştiricilerin dökümanları okumak yerine, dökümanlar üzerinden AI ile konuşarak hızlı sonuç almasını sağlamak.",
+  "options": [
+    {
+      "id": "ai-contextual-enabled",
+      "label": "Full Contextual AI Integration",
+      "description": "Mintlify/Cursor/Perplexity gibi araçlar için optimize edilmiş metadata ve 'Ask AI' butonları."
+    },
+    {
+      "id": "static-markdown-only",
+      "label": "Static Markdown Only",
+      "description": "Sadece metinsel içerik, AI odaklı bir optimizasyon yok."
+    }
+  ],
+  "default_option": "ai-contextual-enabled",
+  "source": "ai-agent-tr Analysis"
+}

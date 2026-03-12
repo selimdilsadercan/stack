@@ -1,0 +1,23 @@
+{
+  "id": "multi-registry-discovery",
+  "label": "Multi-Registry Discovery & Namespacing",
+  "level": "standard",
+  "pillar": "structure",
+  "category": "application-layout",
+  "description": "Kod dağıtım sisteminin birden fazla, üçüncü taraf veya kurum içi registry'den bileşen çekebilme yeteneği.",
+  "rationale": "Kod paylaşımını tek bir merkezi repoya mahkum etmeden, bir ekosistem (market/registry network) oluşturabilmek.",
+  "options": [
+    {
+      "id": "single-source-registry",
+      "label": "Single-Source Registry",
+      "description": "Sadece resmi/merkezi bir kaynaktan bileşen kabul etme."
+    },
+    {
+      "id": "aliased-multi-registry",
+      "label": "Aliased Multi-Registry (@namespace support)",
+      "description": "Namespace yapısı ile farklı URL'lerden güvenli kod çekebilme."
+    }
+  ],
+  "default_option": "aliased-multi-registry",
+  "source": "shadcn-ui/ui Analysis"
+}

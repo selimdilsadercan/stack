@@ -1,0 +1,2318 @@
+{
+  "metadata": {
+    "total_pillars": 9,
+    "total_categories": 33,
+    "total_decisions": 111
+  },
+  "pillars": {
+    "backend": {
+      "id": "backend",
+      "categories": {
+        "authentication": {
+          "id": "authentication",
+          "decisions": [
+            {
+              "id": "authentication-provider",
+              "label": "Managed Authentication Provider",
+              "level": "core",
+              "pillar": "backend",
+              "category": "authentication",
+              "options": [
+                {
+                  "id": "clerk-auth",
+                  "label": "Clerk"
+                },
+                {
+                  "id": "supabase-auth",
+                  "label": "Supabase Auth"
+                },
+                {
+                  "id": "firebase-auth",
+                  "label": "Firebase Auth"
+                }
+              ]
+            },
+            {
+              "id": "identity-mapping-strategy",
+              "label": "Identity Mapping & Internal ID Strategy",
+              "level": "standard",
+              "pillar": "backend",
+              "category": "authentication",
+              "options": [
+                {
+                  "id": "direct-external-id",
+                  "label": "Direct External IDs"
+                },
+                {
+                  "id": "internal-uuid-mapping",
+                  "label": "Internal UUID Mapping (De-duplicated)"
+                }
+              ]
+            }
+          ]
+        },
+        "backend-standards": {
+          "id": "backend-standards",
+          "decisions": [
+            {
+              "id": "api-communication-style",
+              "label": "API Communication & Type Safety Style",
+              "level": "standard",
+              "pillar": "backend",
+              "category": "backend-standards",
+              "options": [
+                {
+                  "id": "type-safe-codegen",
+                  "label": "Type-Safe Codegen (Encore / tRPC)"
+                },
+                {
+                  "id": "rest-standard",
+                  "label": "REST (Standard OpenApi)"
+                },
+                {
+                  "id": "graphql",
+                  "label": "GraphQL"
+                }
+              ]
+            },
+            {
+              "id": "backend-language-platform",
+              "label": "Primary Backend Language & Runtime",
+              "level": "core",
+              "pillar": "backend",
+              "category": "backend-standards",
+              "options": [
+                {
+                  "id": "go-golang",
+                  "label": "Go (Golang)"
+                },
+                {
+                  "id": "node-typescript",
+                  "label": "Node.js (TypeScript)"
+                },
+                {
+                  "id": "python-fastapi",
+                  "label": "Python (FastAPI/Flask)"
+                }
+              ]
+            },
+            {
+              "id": "backend-session-management",
+              "label": "Backend Session Management",
+              "level": "standard",
+              "pillar": "backend",
+              "category": "backend-standards",
+              "options": [
+                {
+                  "id": "jwt-stateless",
+                  "label": "Stateless JWT (No Session Store)"
+                },
+                {
+                  "id": "in-memory-session",
+                  "label": "In-Memory Session (Stateful)"
+                },
+                {
+                  "id": "distributed-session-redis",
+                  "label": "Distributed Session (Redis/KeyDB)"
+                }
+              ]
+            },
+            {
+              "id": "concurrency-control-strategy",
+              "label": "Concurrency & Rate Control Strategy",
+              "level": "detail",
+              "pillar": "backend",
+              "category": "backend-standards",
+              "options": [
+                {
+                  "id": "os-threads-unbound",
+                  "label": "Unbound Threading"
+                },
+                {
+                  "id": "backoff-retry",
+                  "label": "Adaptive Backoff & Retry"
+                },
+                {
+                  "id": "concurrency-limit-worker",
+                  "label": "Fixed Concurrency Limits per Worker"
+                }
+              ]
+            },
+            {
+              "id": "event-messaging-pattern",
+              "label": "Event Messaging & Reliability Pattern",
+              "level": "standard",
+              "pillar": "backend",
+              "category": "backend-standards",
+              "options": [
+                {
+                  "id": "transactional-outbox",
+                  "label": "Transactional Outbox"
+                },
+                {
+                  "id": "direct-publish",
+                  "label": "Direct Message Publishing"
+                }
+              ]
+            },
+            {
+              "id": "logic-execution-layer",
+              "label": "Business Logic Execution Layer",
+              "level": "standard",
+              "pillar": "backend",
+              "category": "backend-standards",
+              "options": [
+                {
+                  "id": "application-layer-heavy",
+                  "label": "Application Layer (Service-based)"
+                },
+                {
+                  "id": "database-layer-heavy",
+                  "label": "Database Layer (RPC / Stored Procedures)"
+                }
+              ]
+            },
+            {
+              "id": "polyglot-backend-strategy",
+              "label": "Polyglot Backend Strategy",
+              "level": "standard",
+              "pillar": "backend",
+              "category": "backend-standards",
+              "options": [
+                {
+                  "id": "monolithic-single-language",
+                  "label": "Monolithic Single-Language"
+                },
+                {
+                  "id": "polyglot-service-mesh",
+                  "label": "Polyglot Service Mesh"
+                }
+              ]
+            },
+            {
+              "id": "polyglot-communication-pattern",
+              "label": "Polyglot Microservice Communication",
+              "level": "standard",
+              "pillar": "backend",
+              "category": "backend-standards",
+              "options": [
+                {
+                  "id": "secure-rest-bridge",
+                  "label": "Secure REST/HTTP Bridge"
+                },
+                {
+                  "id": "shared-db-state",
+                  "label": "Shared Database State (Anti-Pattern / Simple)"
+                }
+              ]
+            },
+            {
+              "id": "python-concurrency-pattern",
+              "label": "Python Concurrency Pattern",
+              "level": "detail",
+              "pillar": "backend",
+              "category": "backend-standards",
+              "options": [
+                {
+                  "id": "pure-asyncio",
+                  "label": "Pure Asyncio (Single-threaded)"
+                },
+                {
+                  "id": "hybrid-async-threading",
+                  "label": "Hybrid (Asyncio + Threading)"
+                },
+                {
+                  "id": "multiprocessing-pool",
+                  "label": "Multiprocessing Pool"
+                }
+              ]
+            },
+            {
+              "id": "saas-multitenancy-pattern",
+              "label": "SaaS Multitenancy Pattern",
+              "level": "core",
+              "pillar": "backend",
+              "category": "backend-standards",
+              "options": [
+                {
+                  "id": "data-isolation-row-level",
+                  "label": "Row-Level Isolation (Shared DB)"
+                },
+                {
+                  "id": "data-isolation-schema-level",
+                  "label": "Schema-Level Isolation"
+                },
+                {
+                  "id": "dedicated-database-per-tenant",
+                  "label": "Dedicated Database per Tenant"
+                }
+              ]
+            }
+          ]
+        },
+        "business-logic": {
+          "id": "business-logic",
+          "decisions": [
+            {
+              "id": "in-app-monetization",
+              "label": "In-App Monetization & Payments",
+              "level": "detail",
+              "pillar": "backend",
+              "category": "business-logic",
+              "options": [
+                {
+                  "id": "revenuecat-capacitor",
+                  "label": "RevenueCat (Subscriptions)"
+                },
+                {
+                  "id": "admob-ads",
+                  "label": "AdMob (Advertisements)"
+                }
+              ]
+            }
+          ]
+        },
+        "cloud-operations": {
+          "id": "cloud-operations",
+          "decisions": [
+            {
+              "id": "container-orchestration",
+              "label": "Container Orchestration Platform",
+              "level": "standard",
+              "pillar": "backend",
+              "category": "cloud-operations",
+              "options": [
+                {
+                  "id": "aws-ecs-fargate",
+                  "label": "AWS ECS Fargate"
+                },
+                {
+                  "id": "google-cloud-run",
+                  "label": "Google Cloud Run"
+                },
+                {
+                  "id": "kubernetes-managed",
+                  "label": "Managed Kubernetes (EKS/GKE)"
+                }
+              ]
+            },
+            {
+              "id": "monitoring-alerting-strategy",
+              "label": "Monitoring & Alerting Infrastructure",
+              "level": "standard",
+              "pillar": "backend",
+              "category": "cloud-operations",
+              "options": [
+                {
+                  "id": "cloudwatch-native",
+                  "label": "CloudWatch Native (Cost-Optimized)"
+                },
+                {
+                  "id": "external-apm-datadog",
+                  "label": "External APM (Datadog/NewRelic)"
+                }
+              ]
+            },
+            {
+              "id": "scaling-strategy",
+              "label": "Workload Auto-Scaling Strategy",
+              "level": "standard",
+              "pillar": "backend",
+              "category": "cloud-operations",
+              "options": [
+                {
+                  "id": "target-tracking-scaling",
+                  "label": "Target Tracking Scaling (Reactive)"
+                },
+                {
+                  "id": "scheduled-scaling",
+                  "label": "Scheduled Scaling (Proactive)"
+                },
+                {
+                  "id": "step-scaling",
+                  "label": "Step Scaling (Policy-Based)"
+                }
+              ]
+            },
+            {
+              "id": "secret-management-strategy",
+              "label": "Sensitive Secret Management",
+              "level": "standard",
+              "pillar": "backend",
+              "category": "cloud-operations",
+              "options": [
+                {
+                  "id": "cloud-managed-secrets",
+                  "label": "Cloud Native (AWS Secrets Manager / Vault)"
+                },
+                {
+                  "id": "env-files-only",
+                  "label": ".env Files (Standard)"
+                }
+              ]
+            },
+            {
+              "id": "server-offset-management",
+              "label": "Server Offset Management",
+              "level": "detail",
+              "pillar": "backend",
+              "category": "cloud-operations",
+              "options": [
+                {
+                  "id": "trust-local-system",
+                  "label": "Trust Local System"
+                },
+                {
+                  "id": "date-header-cross-validation",
+                  "label": "Date-Header Cross-Validation"
+                },
+                {
+                  "id": "ntp-sync-cloud-native",
+                  "label": "Cloud-Native NTP Sync"
+                }
+              ]
+            }
+          ]
+        },
+        "data-layer": {
+          "id": "data-layer",
+          "decisions": [
+            {
+              "id": "database-access-pattern",
+              "label": "Database Access & Interaction Pattern",
+              "level": "standard",
+              "pillar": "backend",
+              "category": "data-layer",
+              "options": [
+                {
+                  "id": "orm-abstraction",
+                  "label": "ORM Abstraction (Prisma / SQLAlchemy)"
+                },
+                {
+                  "id": "baas-direct-access",
+                  "label": "BaaS Direct Client (Supabase / Firebase SDK)"
+                },
+                {
+                  "id": "hybrid-rpc-sdk",
+                  "label": "Hybrid RPC + BaaS SDK"
+                }
+              ]
+            },
+            {
+              "id": "database-migration-strategy",
+              "label": "Database Schema Migration Strategy",
+              "level": "standard",
+              "pillar": "backend",
+              "category": "data-layer",
+              "options": [
+                {
+                  "id": "sql-migrations-versioned",
+                  "label": "Versioned SQL Migrations"
+                },
+                {
+                  "id": "orm-auto-migration",
+                  "label": "ORM Auto-Sync (Prisma/TypeORM)"
+                }
+              ]
+            },
+            {
+              "id": "database-query-generation-strategy",
+              "label": "Database Query Generation & Type Safety Strategy",
+              "level": "standard",
+              "pillar": "backend",
+              "category": "data-layer",
+              "options": [
+                {
+                  "id": "sql-first-codegen",
+                  "label": "SQL-First Code Generation (sqlc)"
+                },
+                {
+                  "id": "orm-abstraction",
+                  "label": "ORM Abstraction (Prisma / SQLAlchemy)"
+                },
+                {
+                  "id": "query-builder-knex",
+                  "label": "Programmatic Query Builders (Knex / Kysely)"
+                }
+              ]
+            },
+            {
+              "id": "field-level-encryption",
+              "label": "Database Field-Level Encryption",
+              "level": "standard",
+              "pillar": "backend",
+              "category": "data-layer",
+              "options": [
+                {
+                  "id": "aes-gcm-encryption",
+                  "label": "AES-GCM Field Encryption"
+                },
+                {
+                  "id": "native-pg-crypto",
+                  "label": "Native Postgres Encryption (pgcrypto)"
+                },
+                {
+                  "id": "no-encryption-at-rest",
+                  "label": "No Field-Level Encryption"
+                }
+              ]
+            },
+            {
+              "id": "object-storage-strategy",
+              "label": "Cloud Object Storage Strategy",
+              "level": "standard",
+              "pillar": "backend",
+              "category": "data-layer",
+              "options": [
+                {
+                  "id": "self-hosted-s3",
+                  "label": "Self-Hosted / Generic S3 (Minio / AWS S3)"
+                },
+                {
+                  "id": "managed-developer-storage",
+                  "label": "Managed Developer Storage (EdgeStore / UploadThing)"
+                }
+              ]
+            },
+            {
+              "id": "primary-database-type",
+              "label": "Primary Data Store Strategy",
+              "level": "core",
+              "pillar": "backend",
+              "category": "data-layer",
+              "options": [
+                {
+                  "id": "relational-postgres",
+                  "label": "Relational (PostgreSQL)"
+                },
+                {
+                  "id": "document-mongodb",
+                  "label": "Document-Based (MongoDB)"
+                },
+                {
+                  "id": "new-sql-cockroachdb",
+                  "label": "NewSQL (CockroachDB / TiDB)"
+                }
+              ]
+            },
+            {
+              "id": "real-time-sync-architecture",
+              "label": "Real-time Sync & Backend Architecture",
+              "level": "core",
+              "pillar": "backend",
+              "category": "data-layer",
+              "options": [
+                {
+                  "id": "request-response-architecture",
+                  "label": "Standard Request-Response (REST / GraphQL)"
+                },
+                {
+                  "id": "reactive-sync-architecture",
+                  "label": "Reactive Sync-First Architecture (Convex / Firebase / Supabase Realtime)"
+                }
+              ]
+            },
+            {
+              "id": "realtime-sync-layer",
+              "label": "Real-time Data Sync Engine",
+              "level": "standard",
+              "pillar": "backend",
+              "category": "data-layer",
+              "options": [
+                {
+                  "id": "convex",
+                  "label": "Convex"
+                },
+                {
+                  "id": "traditional-sql-ws",
+                  "label": "Traditional SQL + WebSockets"
+                }
+              ]
+            }
+          ]
+        },
+        "infrastructure-strategy": {
+          "id": "infrastructure-strategy",
+          "decisions": [
+            {
+              "id": "env-management-automation",
+              "label": "Environment Management Automation",
+              "level": "detail",
+              "pillar": "backend",
+              "category": "infrastructure-strategy",
+              "options": [
+                {
+                  "id": "env-switch-script",
+                  "label": "Environment Switching Scripts"
+                },
+                {
+                  "id": "manual-env",
+                  "label": "Manual .env Management"
+                }
+              ]
+            },
+            {
+              "id": "infrastructure-provisioning",
+              "label": "Infrastructure as Code (IaC) Provisioning Strategy",
+              "level": "standard",
+              "pillar": "backend",
+              "category": "infrastructure-strategy",
+              "options": [
+                {
+                  "id": "terraform-hcl",
+                  "label": "Terraform (HCL)"
+                },
+                {
+                  "id": "pulumi-code",
+                  "label": "Pulumi (General Language)"
+                },
+                {
+                  "id": "manual-provisioning",
+                  "label": "Manual / UI-Based (Console)"
+                }
+              ]
+            },
+            {
+              "id": "maintenance-safety-layer",
+              "label": "Remote Maintenance & Kill Switch",
+              "level": "detail",
+              "pillar": "backend",
+              "category": "infrastructure-strategy",
+              "options": [
+                {
+                  "id": "maintenance-guard-component",
+                  "label": "Global Maintenance Guard"
+                },
+                {
+                  "id": "manual-dns-block",
+                  "label": "DNS/Server-side Blocking"
+                }
+              ]
+            }
+          ]
+        },
+        "performance": {
+          "id": "performance",
+          "decisions": [
+            {
+              "id": "network-socket-optimization",
+              "label": "Network Socket Optimization",
+              "level": "detail",
+              "pillar": "backend",
+              "category": "performance",
+              "options": [
+                {
+                  "id": "standard-http",
+                  "label": "Standard HTTP (Defaults)"
+                },
+                {
+                  "id": "tcp-nodelay-quickack",
+                  "label": "TCP_NODELAY + QUICKACK"
+                },
+                {
+                  "id": "socket-prewarming",
+                  "label": "Socket Pre-warming (Connection Heating)"
+                }
+              ]
+            },
+            {
+              "id": "timing-accuracy-strategy",
+              "label": "Timing Accuracy Strategy",
+              "level": "detail",
+              "pillar": "backend",
+              "category": "performance",
+              "options": [
+                {
+                  "id": "system-clock",
+                  "label": "Local System Clock"
+                },
+                {
+                  "id": "ntp-calibration",
+                  "label": "Active NTP Calibration"
+                },
+                {
+                  "id": "linear-regression-trend",
+                  "label": "Linear Regression Trend Prediction"
+                }
+              ]
+            }
+          ]
+        },
+        "platform-delivery": {
+          "id": "platform-delivery",
+          "decisions": [
+            {
+              "id": "backend-deployment-strategy",
+              "label": "Backend Deployment & Hosting Strategy",
+              "level": "standard",
+              "pillar": "backend",
+              "category": "platform-delivery",
+              "options": [
+                {
+                  "id": "managed-container-orchestration",
+                  "label": "Managed Container (AWS ECS / Cloud Run)"
+                },
+                {
+                  "id": "developer-paas",
+                  "label": "Developer PaaS (Railway / Render / Vercel)"
+                },
+                {
+                  "id": "self-hosted-vps-docker",
+                  "label": "Self-Hosted VPS (Hetzner / DO + Docker Compose)"
+                },
+                {
+                  "id": "automated-cloud-encore",
+                  "label": "Automated Cloud (Encore / SST)"
+                }
+              ]
+            },
+            {
+              "id": "backend-platform-encore",
+              "label": "Encore Backend Platform",
+              "level": "standard",
+              "pillar": "backend",
+              "category": "platform-delivery",
+              "options": [
+                {
+                  "id": "manual-infra-k8s",
+                  "label": "Manual Infra (K8s/Terraform)"
+                },
+                {
+                  "id": "encore-automated-infra",
+                  "label": "Encore Automated Platform"
+                }
+              ]
+            },
+            {
+              "id": "deployment-resilience-strategy",
+              "label": "Deployment Resilience Strategy",
+              "level": "standard",
+              "pillar": "backend",
+              "category": "platform-delivery",
+              "options": [
+                {
+                  "id": "fail-fast-build",
+                  "label": "Fail-Fast Build"
+                },
+                {
+                  "id": "hybrid-fallback-build",
+                  "label": "Hybrid Fallback Build"
+                }
+              ]
+            }
+          ]
+        },
+        "security-standards": {
+          "id": "security-standards",
+          "decisions": [
+            {
+              "id": "access-control-paradigm",
+              "label": "Authorization & Access Control Paradigm",
+              "level": "standard",
+              "pillar": "backend",
+              "category": "security-standards",
+              "options": [
+                {
+                  "id": "resource-ownership-validation",
+                  "label": "Explicit Ownership Validation"
+                },
+                {
+                  "id": "rbac-database-check",
+                  "label": "Role-Based Access Control (RBAC)"
+                },
+                {
+                  "id": "rls-heavy-auth",
+                  "label": "Database-Level Security (RLS)"
+                }
+              ]
+            },
+            {
+              "id": "api-rate-limiting-strategy",
+              "label": "API Rate Limiting Strategy",
+              "level": "standard",
+              "pillar": "backend",
+              "category": "security-standards",
+              "options": [
+                {
+                  "id": "infrastructure-waf",
+                  "label": "Infrastructure Level (WAF/CloudFlare)"
+                },
+                {
+                  "id": "application-middleware",
+                  "label": "Application Middleware (SlowAPI/Limiter)"
+                },
+                {
+                  "id": "redis-global-limiter",
+                  "label": "Distributed Rate Limiter (Redis)"
+                }
+              ]
+            },
+            {
+              "id": "api-traffic-segmentation",
+              "label": "API Traffic Segmentation",
+              "level": "detail",
+              "pillar": "backend",
+              "category": "security-standards",
+              "options": [
+                {
+                  "id": "unified-traffic-rules",
+                  "label": "Unified Traffic Rules"
+                },
+                {
+                  "id": "tiered-segmentation",
+                  "label": "Tiered Segmentation (Auth/API/Static)"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "developer-experience": {
+      "id": "developer-experience",
+      "categories": {
+        "code-quality": {
+          "id": "code-quality",
+          "decisions": [
+            {
+              "id": "formatting-strategy",
+              "label": "Code Formatting Strategy",
+              "level": "standard",
+              "pillar": "developer-experience",
+              "category": "code-quality",
+              "options": [
+                {
+                  "id": "prettier",
+                  "label": "Prettier"
+                },
+                {
+                  "id": "biome-format",
+                  "label": "Biome (Unified)"
+                },
+                {
+                  "id": "eslint-prettier-integration",
+                  "label": "ESLint-only Formatting"
+                }
+              ]
+            },
+            {
+              "id": "git-hooks-automation",
+              "label": "Git Hooks & Pre-commit Automation",
+              "level": "standard",
+              "pillar": "developer-experience",
+              "category": "code-quality",
+              "options": [
+                {
+                  "id": "husky-lint-staged",
+                  "label": "Husky + lint-staged"
+                },
+                {
+                  "id": "pre-commit-python",
+                  "label": "Pre-commit Framework (Python-based)"
+                },
+                {
+                  "id": "no-local-hooks",
+                  "label": "CI-only Validation"
+                }
+              ]
+            },
+            {
+              "id": "linting-strategy",
+              "label": "Linting & Static Analysis Strategy",
+              "level": "standard",
+              "pillar": "developer-experience",
+              "category": "code-quality",
+              "options": [
+                {
+                  "id": "eslint-standard",
+                  "label": "ESLint (Industry Standard)"
+                },
+                {
+                  "id": "biome-lint",
+                  "label": "Biome (Modern & Fast)"
+                },
+                {
+                  "id": "standalone-check",
+                  "label": "Standalone/Framework Native"
+                }
+              ]
+            }
+          ]
+        },
+        "project-management": {
+          "id": "project-management",
+          "decisions": [
+            {
+              "id": "dev-db-observability",
+              "label": "Dev Database Observability",
+              "level": "detail",
+              "pillar": "developer-experience",
+              "category": "project-management",
+              "options": [
+                {
+                  "id": "external-db-client",
+                  "label": "External DB Client (DBeaver/Navicat)"
+                },
+                {
+                  "id": "dockerized-db-browser",
+                  "label": "Dockerized DB Browser (CloudBeaver/PgWeb)"
+                }
+              ]
+            },
+            {
+              "id": "developer-service-hub",
+              "label": "Developer Service Hub",
+              "level": "detail",
+              "pillar": "developer-experience",
+              "category": "project-management",
+              "options": [
+                {
+                  "id": "manual-port-tracking",
+                  "label": "Manual Port Tracking (README)"
+                },
+                {
+                  "id": "centralized-port-hub",
+                  "label": "Centralized Port Hub (Nginx/HTML)"
+                }
+              ]
+            },
+            {
+              "id": "functional-monorepo-layout",
+              "label": "Functional Monorepo Segmentation",
+              "level": "standard",
+              "pillar": "developer-experience",
+              "category": "project-management",
+              "options": [
+                {
+                  "id": "technical-segmentation",
+                  "label": "Technical Segmentation (ui, web, api)"
+                },
+                {
+                  "id": "functional-roled-segmentation",
+                  "label": "Functional Role Segmentation (apps, packages, tools)"
+                }
+              ]
+            },
+            {
+              "id": "project-segmentation-strategy",
+              "label": "Project Segmentation Strategy",
+              "level": "standard",
+              "pillar": "developer-experience",
+              "category": "project-management",
+              "options": [
+                {
+                  "id": "monolithic-unified-app",
+                  "label": "Monolithic Unified App"
+                },
+                {
+                  "id": "decoupled-landing-and-app",
+                  "label": "Decoupled Landing & App"
+                }
+              ]
+            }
+          ]
+        },
+        "setup-and-tools": {
+          "id": "setup-and-tools",
+          "decisions": [
+            {
+              "id": "ai-coding-assistant",
+              "label": "AI Coding Assistant Strategy",
+              "level": "standard",
+              "pillar": "developer-experience",
+              "category": "setup-and-tools",
+              "options": [
+                {
+                  "id": "github-copilot",
+                  "label": "GitHub Copilot"
+                },
+                {
+                  "id": "cursor-ai-native",
+                  "label": "Cursor (Native AI)"
+                },
+                {
+                  "id": "cline-roo-code",
+                  "label": "Cline / Roo Code (Agentic)"
+                }
+              ]
+            },
+            {
+              "id": "operating-system",
+              "label": "Primary Development Operating System",
+              "level": "standard",
+              "pillar": "developer-experience",
+              "category": "setup-and-tools",
+              "options": [
+                {
+                  "id": "windows-pwsh",
+                  "label": "Windows (PowerShell/pwsh)"
+                },
+                {
+                  "id": "macos",
+                  "label": "macOS"
+                },
+                {
+                  "id": "linux-ubuntu",
+                  "label": "Linux (Ubuntu/Debian)"
+                }
+              ]
+            },
+            {
+              "id": "primary-ide",
+              "label": "Primary IDE / Editor",
+              "level": "standard",
+              "pillar": "developer-experience",
+              "category": "setup-and-tools",
+              "options": [
+                {
+                  "id": "vscode",
+                  "label": "Visual Studio Code"
+                },
+                {
+                  "id": "cursor",
+                  "label": "Cursor (AI-First IDE)"
+                },
+                {
+                  "id": "jetbrains",
+                  "label": "JetBrains (WebStorm/IntelliJ)"
+                }
+              ]
+            }
+          ]
+        },
+        "source-control": {
+          "id": "source-control",
+          "decisions": [
+            {
+              "id": "git-workflow-strategy",
+              "label": "Git Workflow & Review Strategy",
+              "level": "standard",
+              "pillar": "developer-experience",
+              "category": "source-control",
+              "options": [
+                {
+                  "id": "github-pr-trunk",
+                  "label": "GitHub + Trunk-based (via PRs)"
+                },
+                {
+                  "id": "git-flow",
+                  "label": "GitFlow (Strict)"
+                },
+                {
+                  "id": "conventional-commits",
+                  "label": "Conventional Commits"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "docs": {
+      "id": "docs",
+      "categories": {
+        "content-standards": {
+          "id": "content-standards",
+          "decisions": [
+            {
+              "id": "visual-documentation-standard",
+              "label": "Visual Documentation & Asset Management",
+              "level": "detail",
+              "pillar": "docs",
+              "category": "content-standards",
+              "options": [
+                {
+                  "id": "screenshot-heavy-docs",
+                  "label": "Screenshot-Heavy Support"
+                },
+                {
+                  "id": "interactive-demos",
+                  "label": "Interactive Code Playgrounds"
+                },
+                {
+                  "id": "minimal-visuals",
+                  "label": "Text-First / Minimal Visuals"
+                }
+              ]
+            }
+          ]
+        },
+        "documentation-strategy": {
+          "id": "documentation-strategy",
+          "decisions": [
+            {
+              "id": "ai-native-documentation-context",
+              "label": "AI-Native Documentation & Contextual Search",
+              "level": "standard",
+              "pillar": "docs",
+              "category": "documentation-strategy",
+              "options": [
+                {
+                  "id": "ai-contextual-enabled",
+                  "label": "Full Contextual AI Integration"
+                },
+                {
+                  "id": "static-markdown-only",
+                  "label": "Static Markdown Only"
+                }
+              ]
+            },
+            {
+              "id": "documentation-platform-strategy",
+              "label": "Documentation Platform Strategy",
+              "level": "core",
+              "pillar": "docs",
+              "category": "documentation-strategy",
+              "options": [
+                {
+                  "id": "self-hosted-nextra-docusaurus",
+                  "label": "Self-Hosted (Nextra / Docusaurus)"
+                },
+                {
+                  "id": "managed-saas-mintlify",
+                  "label": "Managed SaaS (Mintlify / GitBook)"
+                },
+                {
+                  "id": "in-repo-markdown",
+                  "label": "In-Repo Markdown (Wiki / README)"
+                }
+              ]
+            },
+            {
+              "id": "technical-reference-automation",
+              "label": "Technical Reference Generation",
+              "level": "standard",
+              "pillar": "docs",
+              "category": "documentation-strategy",
+              "options": [
+                {
+                  "id": "manual-markdown-tables",
+                  "label": "Manual Markdown Tables"
+                },
+                {
+                  "id": "schema-driven-docs",
+                  "label": "Schema-Driven Auto-Docs"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "frontend": {
+      "id": "frontend",
+      "categories": {
+        "frontend-architecture": {
+          "id": "frontend-architecture",
+          "decisions": [
+            {
+              "id": "browser-storage-strategy",
+              "label": "Browser Storage Strategy",
+              "level": "standard",
+              "pillar": "frontend",
+              "category": "frontend-architecture",
+              "options": [
+                {
+                  "id": "none",
+                  "label": "None (Memory only)"
+                },
+                {
+                  "id": "local-storage",
+                  "label": "LocalStorage"
+                },
+                {
+                  "id": "indexed-db",
+                  "label": "IndexedDB"
+                }
+              ]
+            },
+            {
+              "id": "client-side-data-export",
+              "label": "Client-Side Data & Report Export",
+              "level": "detail",
+              "pillar": "frontend",
+              "category": "frontend-architecture",
+              "options": [
+                {
+                  "id": "browser-native-gen",
+                  "label": "Browser-Native Generation (JS Ops)"
+                },
+                {
+                  "id": "server-stream-export",
+                  "label": "Server-Side Streaming / Export"
+                }
+              ]
+            },
+            {
+              "id": "core-framework",
+              "label": "Core Build Tool / Framework",
+              "level": "core",
+              "pillar": "frontend",
+              "category": "frontend-architecture",
+              "options": [
+                {
+                  "id": "nextjs",
+                  "label": "Next.js"
+                },
+                {
+                  "id": "vite",
+                  "label": "Vite + React"
+                },
+                {
+                  "id": "vanilla-web",
+                  "label": "Vanilla Web (No Framework)"
+                }
+              ]
+            },
+            {
+              "id": "css-native-theme-architecture",
+              "label": "CSS-Native Theme Architecture (v4 style)",
+              "level": "standard",
+              "pillar": "frontend",
+              "category": "frontend-architecture",
+              "options": [
+                {
+                  "id": "js-registry-configuration",
+                  "label": "JS Registry/Config Management"
+                },
+                {
+                  "id": "css-layer-variable-management",
+                  "label": "CSS Layer & Variable Management"
+                }
+              ]
+            },
+            {
+              "id": "frontend-dom-library",
+              "label": "Frontend DOM Library",
+              "level": "detail",
+              "pillar": "frontend",
+              "category": "frontend-architecture",
+              "options": [
+                {
+                  "id": "native-dom",
+                  "label": "Native Browser APIs (No Lib)"
+                },
+                {
+                  "id": "jquery",
+                  "label": "jQuery (Modern v3+)"
+                }
+              ]
+            },
+            {
+              "id": "frontend-service-layer-pattern",
+              "label": "Frontend Service Layer Pattern",
+              "level": "standard",
+              "pillar": "frontend",
+              "category": "frontend-architecture",
+              "options": [
+                {
+                  "id": "component-direct-fetch",
+                  "label": "Component-Direct Fetch"
+                },
+                {
+                  "id": "dedicated-service-lib",
+                  "label": "Dedicated Service Lib (lib/api.ts)"
+                },
+                {
+                  "id": "hook-based-services",
+                  "label": "Hook-based Services"
+                }
+              ]
+            },
+            {
+              "id": "global-modal-management",
+              "label": "Global Modal & Dialog Management",
+              "level": "standard",
+              "pillar": "frontend",
+              "category": "frontend-architecture",
+              "options": [
+                {
+                  "id": "inline-page-modals",
+                  "label": "Inline Page Modals"
+                },
+                {
+                  "id": "centralized-state-modals",
+                  "label": "Centralized State Modals (Zustand + Root Provider)"
+                }
+              ]
+            },
+            {
+              "id": "internationalization-strategy",
+              "label": "Internationalization (i18n) Strategy",
+              "level": "standard",
+              "pillar": "frontend",
+              "category": "frontend-architecture",
+              "options": [
+                {
+                  "id": "custom-context-i18n",
+                  "label": "Custom React Context i18n"
+                },
+                {
+                  "id": "next-intl",
+                  "label": "Next-intl (Framework Optimized)"
+                }
+              ]
+            },
+            {
+              "id": "nextjs-router",
+              "label": "Next.js Routing System",
+              "level": "standard",
+              "pillar": "frontend",
+              "category": "frontend-architecture",
+              "options": [
+                {
+                  "id": "app-router",
+                  "label": "App Router (React Server Components)"
+                },
+                {
+                  "id": "pages-router",
+                  "label": "Pages Router"
+                }
+              ]
+            },
+            {
+              "id": "react-compiler-strategy",
+              "label": "React Compiler Strategy",
+              "level": "detail",
+              "pillar": "frontend",
+              "category": "frontend-architecture",
+              "options": [
+                {
+                  "id": "standard-transpilation",
+                  "label": "Standard Babel/SWC"
+                },
+                {
+                  "id": "react-compiler-babel",
+                  "label": "React Compiler (Babel Plugin)"
+                }
+              ]
+            },
+            {
+              "id": "rich-text-editor-architecture",
+              "label": "Rich Text Editor Architecture",
+              "level": "standard",
+              "pillar": "frontend",
+              "category": "frontend-architecture",
+              "options": [
+                {
+                  "id": "html-markdown-editor",
+                  "label": "HTML/Markdown String-Based Editor"
+                },
+                {
+                  "id": "block-based-json-editor",
+                  "label": "Block-Based JSON Tree Editor (BlockNote / Slate / Editor.js)"
+                }
+              ]
+            },
+            {
+              "id": "route-group-segmentation",
+              "label": "Route Group Segmentation Strategy",
+              "level": "standard",
+              "pillar": "frontend",
+              "category": "frontend-architecture",
+              "options": [
+                {
+                  "id": "flat-routing-structure",
+                  "label": "Flat Routing Structure"
+                },
+                {
+                  "id": "grouped-isolation-structure",
+                  "label": "Grouped Isolation Structure"
+                }
+              ]
+            },
+            {
+              "id": "routing-error-handling",
+              "label": "Next.js Routing Error Strategy",
+              "level": "detail",
+              "pillar": "frontend",
+              "category": "frontend-architecture",
+              "options": [
+                {
+                  "id": "hierarchical-error-loading",
+                  "label": "Hierarchical Boundary (error.tsx/loading.tsx)"
+                },
+                {
+                  "id": "catch-all-global",
+                  "label": "Root-only Error Handling"
+                }
+              ]
+            },
+            {
+              "id": "sharing-strategy",
+              "label": "Shared Resource Organization",
+              "level": "detail",
+              "pillar": "frontend",
+              "category": "frontend-architecture",
+              "options": [
+                {
+                  "id": "pure-app-dir",
+                  "label": "Externalized (Clean App Dir)"
+                },
+                {
+                  "id": "internalized",
+                  "label": "Internalized (All-in-App)"
+                }
+              ]
+            },
+            {
+              "id": "topological-dependency-installation",
+              "label": "Topological Dependency Installation",
+              "level": "standard",
+              "pillar": "frontend",
+              "category": "frontend-architecture",
+              "options": [
+                {
+                  "id": "sequential-list-installation",
+                  "label": "Sequential List Installation"
+                },
+                {
+                  "id": "topological-resolved-installation",
+                  "label": "Topological Resolved Installation"
+                }
+              ]
+            },
+            {
+              "id": "ui-delivery-model",
+              "label": "UI Component Delivery Model",
+              "level": "core",
+              "pillar": "frontend",
+              "category": "frontend-architecture",
+              "options": [
+                {
+                  "id": "npm-package-distribution",
+                  "label": "NPM Package Distribution"
+                },
+                {
+                  "id": "source-registry-distribution",
+                  "label": "Source Code Registry (Copy-Paste)"
+                }
+              ]
+            }
+          ]
+        },
+        "data-layer": {
+          "id": "data-layer",
+          "decisions": [
+            {
+              "id": "offline-capability-strategy",
+              "label": "Offline & Data Persistence Strategy",
+              "level": "detail",
+              "pillar": "frontend",
+              "category": "data-layer",
+              "options": [
+                {
+                  "id": "local-first-manager",
+                  "label": "Custom Offline Manager"
+                },
+                {
+                  "id": "online-only",
+                  "label": "Online Only (Standard)"
+                }
+              ]
+            },
+            {
+              "id": "server-state-management",
+              "label": "Server State & Querying Strategy",
+              "level": "standard",
+              "pillar": "frontend",
+              "category": "data-layer",
+              "options": [
+                {
+                  "id": "tanstack-query",
+                  "label": "TanStack Query (React Query)"
+                },
+                {
+                  "id": "hybrid-sync-query",
+                  "label": "Hybrid (Convex + TanStack Query)"
+                },
+                {
+                  "id": "zustand-standard",
+                  "label": "Zustand (Lightweight Global Store)"
+                }
+              ]
+            }
+          ]
+        },
+        "frontend-standards": {
+          "id": "frontend-standards",
+          "decisions": [
+            {
+              "id": "form-management-validation",
+              "label": "Frontend Form Management & Validation",
+              "level": "standard",
+              "pillar": "frontend",
+              "category": "frontend-standards",
+              "options": [
+                {
+                  "id": "react-hook-form-zod",
+                  "label": "React Hook Form + Zod"
+                },
+                {
+                  "id": "formik-yup",
+                  "label": "Formik + Yup"
+                }
+              ]
+            },
+            {
+              "id": "frontend-internationalization",
+              "label": "Localization (i18n) Strategy",
+              "level": "standard",
+              "pillar": "frontend",
+              "category": "frontend-standards",
+              "options": [
+                {
+                  "id": "next-intl-framework",
+                  "label": "Next-intl (Framework-Integrated)"
+                },
+                {
+                  "id": "react-i18next",
+                  "label": "React i18next"
+                }
+              ]
+            },
+            {
+              "id": "locale-aware-logic-strategy",
+              "label": "Locale-Aware Logic Strategy",
+              "level": "detail",
+              "pillar": "frontend",
+              "category": "frontend-standards",
+              "options": [
+                {
+                  "id": "standard-js-casing",
+                  "label": "Standard JS Casing (Default)"
+                },
+                {
+                  "id": "locale-aware-methods",
+                  "label": "Locale-Aware Methods (Intl/toLocale)"
+                }
+              ]
+            }
+          ]
+        },
+        "platform-delivery": {
+          "id": "platform-delivery",
+          "decisions": [
+            {
+              "id": "frontend-deployment-strategy",
+              "label": "Frontend Hosting & Deployment Strategy",
+              "level": "standard",
+              "pillar": "frontend",
+              "category": "platform-delivery",
+              "options": [
+                {
+                  "id": "edge-paas-vercel",
+                  "label": "Edge Optimized PaaS (Vercel / Netlify)"
+                },
+                {
+                  "id": "static-cloud-storage",
+                  "label": "Cloud Storage (S3 + CloudFront)"
+                },
+                {
+                  "id": "containerized-ssr",
+                  "label": "Containerized SSR (Docker on ECS / K8s)"
+                }
+              ]
+            },
+            {
+              "id": "mobile-platform-strategy",
+              "label": "Cross-Platform Mobile Strategy",
+              "level": "core",
+              "pillar": "frontend",
+              "category": "platform-delivery",
+              "options": [
+                {
+                  "id": "capacitor",
+                  "label": "Capacitor (Web-to-Native)"
+                },
+                {
+                  "id": "react-native-standalone",
+                  "label": "React Native (Standalone)"
+                }
+              ]
+            },
+            {
+              "id": "ota-update-strategy",
+              "label": "Mobile OTA (Over-The-Air) Update Strategy",
+              "level": "detail",
+              "pillar": "frontend",
+              "category": "platform-delivery",
+              "options": [
+                {
+                  "id": "managed-ota",
+                  "label": "Managed OTA (e.g., Capgo / Expo Updates)"
+                },
+                {
+                  "id": "store-only",
+                  "label": "Store Review Only"
+                }
+              ]
+            },
+            {
+              "id": "package-manager-choice",
+              "label": "JavaScript Package Manager",
+              "level": "standard",
+              "pillar": "frontend",
+              "category": "platform-delivery",
+              "options": [
+                {
+                  "id": "bun-runtime",
+                  "label": "Bun"
+                },
+                {
+                  "id": "pnpm-workspace",
+                  "label": "pnpm"
+                },
+                {
+                  "id": "npm-legacy",
+                  "label": "npm"
+                }
+              ]
+            }
+          ]
+        },
+        "ui-experience": {
+          "id": "ui-experience",
+          "decisions": [
+            {
+              "id": "animation-motion-engine",
+              "label": "Web & Mobile Animation Engine",
+              "level": "detail",
+              "pillar": "frontend",
+              "category": "ui-experience",
+              "options": [
+                {
+                  "id": "framer-motion",
+                  "label": "Framer Motion (v11-)"
+                },
+                {
+                  "id": "motion-v12",
+                  "label": "Motion v12 (React 19 Native)"
+                },
+                {
+                  "id": "gsap",
+                  "label": "GSAP (GreenSock)"
+                }
+              ]
+            },
+            {
+              "id": "content-rendering-engine",
+              "label": "Dynamic Content Rendering",
+              "level": "detail",
+              "pillar": "frontend",
+              "category": "ui-experience",
+              "options": [
+                {
+                  "id": "react-markdown",
+                  "label": "React Markdown"
+                }
+              ]
+            },
+            {
+              "id": "data-visualization-library",
+              "label": "Data Visualization & Charts",
+              "level": "detail",
+              "pillar": "frontend",
+              "category": "ui-experience",
+              "options": [
+                {
+                  "id": "recharts",
+                  "label": "Recharts (Composable)"
+                },
+                {
+                  "id": "chart-js",
+                  "label": "Chart.js"
+                }
+              ]
+            },
+            {
+              "id": "icon-library",
+              "label": "Primary Icon Set",
+              "level": "detail",
+              "pillar": "frontend",
+              "category": "ui-experience",
+              "options": [
+                {
+                  "id": "lucide-react",
+                  "label": "Lucide React"
+                },
+                {
+                  "id": "phosphor-icons",
+                  "label": "Phosphor Icons"
+                }
+              ]
+            },
+            {
+              "id": "notification-ux-strategy",
+              "label": "Notification UX Strategy",
+              "level": "detail",
+              "pillar": "frontend",
+              "category": "ui-experience",
+              "options": [
+                {
+                  "id": "native-browser-alert",
+                  "label": "Native Browser Alert"
+                },
+                {
+                  "id": "contextual-status-indicator",
+                  "label": "Contextual Status Indicator"
+                },
+                {
+                  "id": "toast-notification-sonner",
+                  "label": "Toast Notifications (Sonner)"
+                }
+              ]
+            },
+            {
+              "id": "styling-utility-strategy",
+              "label": "Frontend Styling & Component Strategy",
+              "level": "standard",
+              "pillar": "frontend",
+              "category": "ui-experience",
+              "options": [
+                {
+                  "id": "tailwindcss-utility-first",
+                  "label": "Tailwind CSS (Utility-First)"
+                },
+                {
+                  "id": "css-modules",
+                  "label": "CSS Modules"
+                },
+                {
+                  "id": "component-library-hybrid",
+                  "label": "Hybrid (Shadcn + AntD)"
+                }
+              ]
+            },
+            {
+              "id": "ui-vfx-celebration",
+              "label": "UI Visual Effects (Celebration)",
+              "level": "detail",
+              "pillar": "frontend",
+              "category": "ui-experience",
+              "options": [
+                {
+                  "id": "none",
+                  "label": "None (Serious)"
+                },
+                {
+                  "id": "canvas-confetti",
+                  "label": "Canvas Confetti"
+                },
+                {
+                  "id": "lottie-animation",
+                  "label": "Lottie Celebrations"
+                }
+              ]
+            },
+            {
+              "id": "vfx-implementation-engine",
+              "label": "VFX & Micro-Animation Implementation",
+              "level": "detail",
+              "pillar": "frontend",
+              "category": "ui-experience",
+              "options": [
+                {
+                  "id": "js-driven-vfx",
+                  "label": "JS-Driven VFX (Motion/GSAP)"
+                },
+                {
+                  "id": "native-css-keyframes",
+                  "label": "Native CSS Keyframes"
+                }
+              ]
+            },
+            {
+              "id": "vocal-ui-feedback",
+              "label": "UI Feedback & Notifications",
+              "level": "detail",
+              "pillar": "frontend",
+              "category": "ui-experience",
+              "options": [
+                {
+                  "id": "react-hot-toast",
+                  "label": "React Hot Toast"
+                },
+                {
+                  "id": "sonner",
+                  "label": "Sonner"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "integrations": {
+      "id": "integrations",
+      "categories": {
+        "crm": {
+          "id": "crm",
+          "decisions": [
+            {
+              "id": "crm-integration-strategy",
+              "label": "CRM & Customer Data Integration",
+              "level": "standard",
+              "pillar": "integrations",
+              "category": "crm",
+              "options": [
+                {
+                  "id": "hubspot-api",
+                  "label": "HubSpot"
+                },
+                {
+                  "id": "salesforce-api",
+                  "label": "Salesforce"
+                }
+              ]
+            }
+          ]
+        },
+        "llm-ops": {
+          "id": "llm-ops",
+          "decisions": [
+            {
+              "id": "llm-documentation-optimization",
+              "label": "LLM-Native Documentation Optimization",
+              "level": "standard",
+              "pillar": "integrations",
+              "category": "llm-ops",
+              "options": [
+                {
+                  "id": "human-centric-docs",
+                  "label": "Human-Centric Documentation"
+                },
+                {
+                  "id": "llm-resolved-source-docs",
+                  "label": "LLM-Resolved Source Documentation"
+                }
+              ]
+            },
+            {
+              "id": "llm-observability-prompt-cms",
+              "label": "LLM Observability & Prompt CMS",
+              "level": "standard",
+              "pillar": "integrations",
+              "category": "llm-ops",
+              "options": [
+                {
+                  "id": "langfuse",
+                  "label": "Langfuse (Open-Source Focused)"
+                },
+                {
+                  "id": "helicone",
+                  "label": "Helicone"
+                },
+                {
+                  "id": "custom-tracing-db",
+                  "label": "Custom DB Logging"
+                }
+              ]
+            }
+          ]
+        },
+        "payments": {
+          "id": "payments",
+          "decisions": [
+            {
+              "id": "payment-gateway-strategy",
+              "label": "Payment Gateway & Billing Platform",
+              "level": "core",
+              "pillar": "integrations",
+              "category": "payments",
+              "options": [
+                {
+                  "id": "stripe",
+                  "label": "Stripe (Global Standard)"
+                },
+                {
+                  "id": "iyzipay",
+                  "label": "iyzipay (Regional Focus - TR)"
+                },
+                {
+                  "id": "adyen",
+                  "label": "Adyen"
+                }
+              ]
+            }
+          ]
+        },
+        "real-time": {
+          "id": "real-time",
+          "decisions": [
+            {
+              "id": "real-time-streaming",
+              "label": "Real-time Data Streaming",
+              "level": "detail",
+              "pillar": "integrations",
+              "category": "real-time",
+              "options": [
+                {
+                  "id": "http-polling",
+                  "label": "Short/Long Polling"
+                },
+                {
+                  "id": "server-sent-events",
+                  "label": "Server-Sent Events (SSE)"
+                },
+                {
+                  "id": "websockets-standard",
+                  "label": "WebSockets (Standard)"
+                }
+              ]
+            }
+          ]
+        },
+        "voice-ai": {
+          "id": "voice-ai",
+          "decisions": [
+            {
+              "id": "voice-ai-platform",
+              "label": "Voice AI Orchestration Platform",
+              "level": "core",
+              "pillar": "integrations",
+              "category": "voice-ai",
+              "options": [
+                {
+                  "id": "vapi-ai",
+                  "label": "Vapi.ai (Managed Voice Pipeline)"
+                },
+                {
+                  "id": "retell-ai",
+                  "label": "Retell AI"
+                },
+                {
+                  "id": "custom-audio-websocket",
+                  "label": "Custom WebSocket (Twilio + Deepgram + OpenAI)"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "intelligence": {
+      "id": "intelligence",
+      "categories": {
+        "ai-strategy": {
+          "id": "ai-strategy",
+          "decisions": [
+            {
+              "id": "agent-orchestration-architecture",
+              "label": "AI Agent Orchestration & Workflow Architecture",
+              "level": "standard",
+              "pillar": "intelligence",
+              "category": "ai-strategy",
+              "options": [
+                {
+                  "id": "reconciler-loop",
+                  "label": "Reconciler Loop (State Correction)"
+                },
+                {
+                  "id": "stateless-chain",
+                  "label": "Sequential Stateless Chaining"
+                },
+                {
+                  "id": "event-driven-workflow",
+                  "label": "Event-Driven Async Workflows"
+                }
+              ]
+            },
+            {
+              "id": "ai-detection-tiering",
+              "label": "AI Detection Tiering Strategy",
+              "level": "standard",
+              "pillar": "intelligence",
+              "category": "ai-strategy",
+              "options": [
+                {
+                  "id": "accuracy-optimized-pose",
+                  "label": "Accuracy-Optimized (Pose-Aware)"
+                },
+                {
+                  "id": "speed-optimized-ultra-fast",
+                  "label": "Speed-Optimized (Ultra-Fast)"
+                },
+                {
+                  "id": "adaptive-tiering",
+                  "label": "Adaptive Tiering"
+                }
+              ]
+            },
+            {
+              "id": "ai-performance-optimization-strategy",
+              "label": "AI Performance Optimization Strategy",
+              "level": "standard",
+              "pillar": "intelligence",
+              "category": "ai-strategy",
+              "options": [
+                {
+                  "id": "fixed-quality-processing",
+                  "label": "Fixed Quality Processing"
+                },
+                {
+                  "id": "adaptive-inference-pipeline",
+                  "label": "Adaptive Inference Pipeline"
+                }
+              ]
+            },
+            {
+              "id": "ai-person-tracking-strategy",
+              "label": "AI Person Tracking Strategy",
+              "level": "standard",
+              "pillar": "intelligence",
+              "category": "ai-strategy",
+              "options": [
+                {
+                  "id": "iou-overlap-tracking",
+                  "label": "IoU (Intersection over Union) Tracking"
+                },
+                {
+                  "id": "deep-reid",
+                  "label": "Deep Re-Identification (Re-ID)"
+                },
+                {
+                  "id": "greedy-spatial-matching",
+                  "label": "Greedy Spatial Matching"
+                }
+              ]
+            },
+            {
+              "id": "llm-orchestration-strategy",
+              "label": "LLM Orchestration & Execution Strategy",
+              "level": "standard",
+              "pillar": "intelligence",
+              "category": "ai-strategy",
+              "options": [
+                {
+                  "id": "rule-based-fallback",
+                  "label": "Hybrid: Rule-Based + LLM Fallback"
+                },
+                {
+                  "id": "pure-llm-chain",
+                  "label": "Pure LLM Chaining"
+                }
+              ]
+            },
+            {
+              "id": "prompt-source-strategy",
+              "label": "AI Prompt Storage & Source Strategy",
+              "level": "standard",
+              "pillar": "intelligence",
+              "category": "ai-strategy",
+              "options": [
+                {
+                  "id": "external-cms-langfuse",
+                  "label": "External AI CMS (Langfuse/Helicone)"
+                },
+                {
+                  "id": "git-managed-prompts",
+                  "label": "Git-Managed Prompts"
+                },
+                {
+                  "id": "database-stored-prompts",
+                  "label": "Database-Stored Prompts"
+                }
+              ]
+            },
+            {
+              "id": "sector-specific-ai-rules",
+              "label": "Sector-Specific AI Rules",
+              "level": "detail",
+              "pillar": "intelligence",
+              "category": "ai-strategy",
+              "options": [
+                {
+                  "id": "monolithic-generic-model",
+                  "label": "Monolithic Generic Model"
+                },
+                {
+                  "id": "plug-and-play-sector-managers",
+                  "label": "Plug-and-Play Sector Managers"
+                }
+              ]
+            }
+          ]
+        },
+        "data-processing": {
+          "id": "data-processing",
+          "decisions": [
+            {
+              "id": "advanced-analytics-metrics",
+              "label": "Advanced Analytical & Predictive Metrics",
+              "level": "detail",
+              "pillar": "intelligence",
+              "category": "data-processing",
+              "options": [
+                {
+                  "id": "predictive-trend-alignment",
+                  "label": "Predictive Trend & Alignment Analysis"
+                },
+                {
+                  "id": "descriptive-stats-only",
+                  "label": "Descriptive Statistics (Basic Scoring)"
+                }
+              ]
+            },
+            {
+              "id": "background-worker-pattern",
+              "label": "Heavy-Duty Background Worker Pattern",
+              "level": "standard",
+              "pillar": "intelligence",
+              "category": "data-processing",
+              "options": [
+                {
+                  "id": "poll-based-claim",
+                  "label": "Poll-Based Job Claim (Worker-Initiated)"
+                },
+                {
+                  "id": "event-driven-trigger",
+                  "label": "Event-Driven Trigger (Push-Initiated)"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "landing": {
+      "id": "landing",
+      "categories": {
+        "conversion-seo": {
+          "id": "conversion-seo",
+          "decisions": [
+            {
+              "id": "analytics-tracking-strategy",
+              "label": "Landing Page Analytics & Tracking",
+              "level": "standard",
+              "pillar": "landing",
+              "category": "conversion-seo",
+              "options": [
+                {
+                  "id": "google-tag-manager-v4",
+                  "label": "Google Tag Manager / GA4"
+                },
+                {
+                  "id": "plausible-analytics",
+                  "label": "Plausible / Fathom (Privacy-First)"
+                },
+                {
+                  "id": "posthog-all-in-one",
+                  "label": "PostHog (Product Analytics)"
+                }
+              ]
+            },
+            {
+              "id": "lead-capture-email-strategy",
+              "label": "Lead Capture & Email Strategy",
+              "level": "standard",
+              "pillar": "landing",
+              "category": "conversion-seo",
+              "options": [
+                {
+                  "id": "resend-transactional",
+                  "label": "Resend (Modern Email API)"
+                },
+                {
+                  "id": "sendgrid-traditional",
+                  "label": "SendGrid / Mailchimp"
+                }
+              ]
+            }
+          ]
+        },
+        "interactions": {
+          "id": "interactions",
+          "decisions": [
+            {
+              "id": "animation-strategy",
+              "label": "Web Animation & Motion Strategy",
+              "level": "standard",
+              "pillar": "landing",
+              "category": "interactions",
+              "options": [
+                {
+                  "id": "framer-motion",
+                  "label": "Framer Motion (React-First)"
+                },
+                {
+                  "id": "gsap-advanced",
+                  "label": "GSAP (High-Performance)"
+                },
+                {
+                  "id": "css-native-animations",
+                  "label": "CSS-Only Animations"
+                }
+              ]
+            }
+          ]
+        },
+        "visual-design": {
+          "id": "visual-design",
+          "decisions": [
+            {
+              "id": "headless-ui-components",
+              "label": "Headless UI Component Library",
+              "level": "standard",
+              "pillar": "landing",
+              "category": "visual-design",
+              "options": [
+                {
+                  "id": "headless-ui-react",
+                  "label": "Headless UI (Tailwind Integration)"
+                },
+                {
+                  "id": "radix-primitives",
+                  "label": "Radix UI Primitives"
+                },
+                {
+                  "id": "standard-material-ui",
+                  "label": "Material UI / AntD"
+                }
+              ]
+            },
+            {
+              "id": "hero-design-pattern",
+              "label": "Hero Section Design Pattern",
+              "level": "core",
+              "pillar": "landing",
+              "category": "visual-design",
+              "options": [
+                {
+                  "id": "centered-visual-impact",
+                  "label": "Centered High-Impact"
+                },
+                {
+                  "id": "split-layout-product-preview",
+                  "label": "Split Layout (Text + Preview)"
+                },
+                {
+                  "id": "abstract-glassmorphism",
+                  "label": "Abstract Glassmorphism / 3D"
+                }
+              ]
+            },
+            {
+              "id": "typography-system",
+              "label": "Landing Page Typography System",
+              "level": "standard",
+              "pillar": "landing",
+              "category": "visual-design",
+              "options": [
+                {
+                  "id": "google-fonts-optimized",
+                  "label": "Google Fonts (Next/Font)"
+                },
+                {
+                  "id": "system-font-stack",
+                  "label": "Native System Fonts"
+                },
+                {
+                  "id": "custom-premium-typeface",
+                  "label": "Custom Premium Fonts (.woff2)"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "quality": {
+      "id": "quality",
+      "categories": {
+        "testing-standards": {
+          "id": "testing-standards",
+          "decisions": [
+            {
+              "id": "sandbox-integration-testing",
+              "label": "Sandbox Integration Testing",
+              "level": "standard",
+              "pillar": "quality",
+              "category": "testing-standards",
+              "options": [
+                {
+                  "id": "unit-and-mock-testing",
+                  "label": "Unit & Mock Testing"
+                },
+                {
+                  "id": "ephemeral-sandbox-testing",
+                  "label": "Ephemeral Sandbox Testing"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "structure": {
+      "id": "structure",
+      "categories": {
+        "application-layout": {
+          "id": "application-layout",
+          "decisions": [
+            {
+              "id": "multi-registry-discovery",
+              "label": "Multi-Registry Discovery & Namespacing",
+              "level": "standard",
+              "pillar": "structure",
+              "category": "application-layout",
+              "options": [
+                {
+                  "id": "single-source-registry",
+                  "label": "Single-Source Registry"
+                },
+                {
+                  "id": "aliased-multi-registry",
+                  "label": "Aliased Multi-Registry (@namespace support)"
+                }
+              ]
+            }
+          ]
+        },
+        "monorepo-patterns": {
+          "id": "monorepo-patterns",
+          "decisions": [
+            {
+              "id": "monorepo-orchestration",
+              "label": "Monorepo Task & Workspace Orchestration",
+              "level": "standard",
+              "pillar": "structure",
+              "category": "monorepo-patterns",
+              "options": [
+                {
+                  "id": "turborepo",
+                  "label": "Turborepo"
+                },
+                {
+                  "id": "nx",
+                  "label": "Nx"
+                }
+              ]
+            },
+            {
+              "id": "workspace-layout",
+              "label": "Workspace & Service Layout Strategy",
+              "level": "core",
+              "pillar": "structure",
+              "category": "monorepo-patterns",
+              "options": [
+                {
+                  "id": "monolith",
+                  "label": "Monolith"
+                },
+                {
+                  "id": "monorepo-distributed",
+                  "label": "Monorepo (Microservices/Distributed)"
+                },
+                {
+                  "id": "polyrepo-microservices",
+                  "label": "Polyrepo (Isolated Microservices)"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  }
+}

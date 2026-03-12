@@ -2,8 +2,8 @@
 description: Proje analizinden yeni mimari kararlar öğrenip bankayı genişletme
 ---
 // turbo-all
-1. Mevcut karar düğümlerini güncellemek için toplama scriptini çalıştır: `python c:\Users\Lenovo\Desktop\stack\scripts\aggregate_decisions.py`
-2. Güncel durumu anlamak için `c:\Users\Lenovo\Desktop\stack\data\catalog_summary.json` dosyasını oku.
+1. Mevcut karar düğümlerini güncellemek için toplama scriptini çalıştır: `python c:\Users\Lenovo\Desktop\stack\decisions\aggregate_decisions.py`
+2. Güncel durumu anlamak için `c:\Users\Lenovo\Desktop\stack\decisions\catalog_summary.json` dosyasını oku.
 3. Hedef projeyi derinlemesine incele:
    - **GitHub Projesi ise:** Önce projeyi `c:\Users\Lenovo\Desktop\stack\clones\<proje_adi>` klasörüne klonla. Yerel dosyalar üzerinde (grep, find vb.) derin analiz yap.
    - **Yerel Proje ise:** Mevcut yolu (örn: `C:\Projeler\iklim`) kullan.
@@ -15,4 +15,4 @@ description: Proje analizinden yeni mimari kararlar öğrenip bankayı genişlet
    - Yeni bir karar varsa, uygun pillar ve kategori altında yeni bir `.json` oluştur.
    - Mevcut bir karara yeni bir seçenek ekleniyorsa, ilgili `.json` dosyasını güncelle.
 8. İşlem bittikten sonra scripti tekrar çalıştırarak `catalog_summary.json` dosyasını son haline getir.
-9. Analiz edilen projeyi `c:\Users\Lenovo\Desktop\stack\data\enrichment_sources.json` dosyasına kaydet (isim, kaynak, tip, tarih ve en fazla 6 ana katkı/key contribution olacak şekilde).
+9. Analiz edilen projeyi `c:\Users\Lenovo\Desktop\stack\decisions\enrichment_sources.json` dosyasına kaydet (isim, kaynak, tip, tarih ve en fazla 6 ana katkı/key contribution olacak şekilde).

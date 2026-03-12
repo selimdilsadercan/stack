@@ -1,0 +1,28 @@
+{
+  "id": "git-hooks-automation",
+  "label": "Git Hooks & Pre-commit Automation",
+  "level": "standard",
+  "pillar": "developer-experience",
+  "category": "code-quality",
+  "description": "Commit veya Push işlemlerinden önce otomatik kontrollerin (lint, test) çalıştırılması.",
+  "rationale": "Kirli kodun depoya (repository) girmesini engellemek ve CI/CD süreçlerindeki basit hataların önüne geçmek.",
+  "options": [
+    {
+      "id": "husky-lint-staged",
+      "label": "Husky + lint-staged",
+      "description": "Sadece değişen dosyaları commit anında kontrol eden standart JS ekosistemi çözümü."
+    },
+    {
+      "id": "pre-commit-python",
+      "label": "Pre-commit Framework (Python-based)",
+      "description": "Daha geniş dil desteği ve bağımsız kurulum sunan framework."
+    },
+    {
+      "id": "no-local-hooks",
+      "label": "CI-only Validation",
+      "description": "Yerel check yapmadan, tüm kontrollerin sadece CI pipeline'ında yapılması."
+    }
+  ],
+  "default_option": "husky-lint-staged",
+  "source": "Enrichment Initiative"
+}

@@ -1,0 +1,23 @@
+{
+  "id": "topological-dependency-installation",
+  "label": "Topological Dependency Installation",
+  "level": "standard",
+  "pillar": "frontend",
+  "category": "frontend-architecture",
+  "description": "Kod varlıklarının (assets), bağımlılık hiyerarşisine (topological sort) göre sırayla kurulması.",
+  "rationale": "Bileşenlerin, temel stillerin (base styles) ve yardımcı fonksiyonların (utils) doğru sırayla yüklenmesini sağlayarak kurulum anında oluşabilecek konfigürasyon hatalarını önlemek.",
+  "options": [
+    {
+      "id": "sequential-list-installation",
+      "label": "Sequential List Installation",
+      "description": "Bileşenlerin alfabetik veya manuel liste sırasına göre kurulması."
+    },
+    {
+      "id": "topological-resolved-installation",
+      "label": "Topological Resolved Installation",
+      "description": "Bağımlılık ağacının çıkarılıp en temel bileşenden başlayarak kurulması."
+    }
+  ],
+  "default_option": "topological-resolved-installation",
+  "source": "shadcn-ui/ui Analysis"
+}

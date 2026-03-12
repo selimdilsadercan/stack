@@ -1,0 +1,23 @@
+{
+  "id": "route-group-segmentation",
+  "label": "Route Group Segmentation Strategy",
+  "level": "standard",
+  "pillar": "frontend",
+  "category": "frontend-architecture",
+  "description": "Next.js App Router içinde URL yapısını değiştirmeden, farklı layout ve middleware kurallarını organize etmek için parantezli dizinlerin kullanılması (e.g., (main), (auth)).",
+  "rationale": "Landing page, dashboard ve admin gibi farklı mantıksal alanları teknik olarak (layout, providers, css) tamamen izole etmek.",
+  "options": [
+    {
+      "id": "flat-routing-structure",
+      "label": "Flat Routing Structure",
+      "description": "Tüm route'ların tek bir hiyerarşide, paylaşımlı layoutlar ile yönetilmesi."
+    },
+    {
+      "id": "grouped-isolation-structure",
+      "label": "Grouped Isolation Structure",
+      "description": "Uygulama alanlarının (marketing, dashboard, public) route grupları ile fiziksel olarak ayrılması."
+    }
+  ],
+  "default_option": "grouped-isolation-structure",
+  "source": "notion-clone Analysis"
+}

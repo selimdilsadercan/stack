@@ -1,0 +1,28 @@
+{
+  "id": "formatting-strategy",
+  "label": "Code Formatting Strategy",
+  "level": "standard",
+  "pillar": "developer-experience",
+  "category": "code-quality",
+  "description": "Kodun otomatik olarak formatlanması (girintiler, tırnak işaretleri, satır sonları vb.) için kullanılan yöntem.",
+  "rationale": "Geliştiricilerin formatlamaya değil mantığa odaklanmasını sağlamak ve git diff'lerindeki stil kaynaklı gürültüyü azaltmak.",
+  "options": [
+    {
+      "id": "prettier",
+      "label": "Prettier",
+      "description": "Opinionated, her yerde desteklenen ve yapılandırması kolay de-facto standart."
+    },
+    {
+      "id": "biome-format",
+      "label": "Biome (Unified)",
+      "description": "Linter ile paylaşılan konfigürasyon ve yüksek performanslı formatlama."
+    },
+    {
+      "id": "eslint-prettier-integration",
+      "label": "ESLint-only Formatting",
+      "description": "Formatlamayı ESLint kuralları (stylistic plugins) üzerinden yönetme."
+    }
+  ],
+  "default_option": "prettier",
+  "source": "Enrichment Initiative"
+}

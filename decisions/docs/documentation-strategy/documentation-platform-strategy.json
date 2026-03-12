@@ -1,0 +1,28 @@
+{
+  "id": "documentation-platform-strategy",
+  "label": "Documentation Platform Strategy",
+  "level": "core",
+  "pillar": "docs",
+  "category": "documentation-strategy",
+  "description": "Ürün dökümantasyonunun sunumu ve yönetimi için seçilen teknolojik temel.",
+  "rationale": "Geliştirici dökümantasyonunun kolay güncellenebilir olması, SEO performansı ve modern bir kullanıcı deneyimi sunması.",
+  "options": [
+    {
+      "id": "self-hosted-nextra-docusaurus",
+      "label": "Self-Hosted (Nextra / Docusaurus)",
+      "description": "Tam kontrol sağlayan, kod ile aynı repoda yaşayan özelleştirilebilir yapılar."
+    },
+    {
+      "id": "managed-saas-mintlify",
+      "label": "Managed SaaS (Mintlify / GitBook)",
+      "description": "Sıfır bakım maliyeti, kutudan çıkan modern tasarım ve AI entegrasyonları sunan platformlar."
+    },
+    {
+      "id": "in-repo-markdown",
+      "label": "In-Repo Markdown (Wiki / README)",
+      "description": "Sadece GitHub/GitLab üzerinden erişilen, ek bir sunum katmanı olmayan en sade yapı."
+    }
+  ],
+  "default_option": "managed-saas-mintlify",
+  "source": "ai-agent-tr Analysis"
+}

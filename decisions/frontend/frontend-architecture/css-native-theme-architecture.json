@@ -1,0 +1,23 @@
+{
+  "id": "css-native-theme-architecture",
+  "label": "CSS-Native Theme Architecture (v4 style)",
+  "level": "standard",
+  "pillar": "frontend",
+  "category": "frontend-architecture",
+  "description": "Tasarım sistemi ayarlarını JS konfigürasyon dosyaları yerine doğrudan CSS '@layer' ve 'CSS Variables' seviyesinde yönetme mimarisi.",
+  "rationale": "Daha hızlı build süreleri, runtime CSS manipülasyonu kolaylığı ve modern CSS özelliklerine (Tailwind v4 gibi) tam uyum sağlamak.",
+  "options": [
+    {
+      "id": "js-registry-configuration",
+      "label": "JS Registry/Config Management",
+      "description": "Tüm stillerin bir JS objesi üzerinden yönetilmesi (Tailwind v3 style)."
+    },
+    {
+      "id": "css-layer-variable-management",
+      "label": "CSS Layer & Variable Management",
+      "description": "Stillerin doğrudan CSS dosyası içinde değişkenlerle yönetilmesi."
+    }
+  ],
+  "default_option": "css-layer-variable-management",
+  "source": "shadcn-ui/ui Analysis"
+}

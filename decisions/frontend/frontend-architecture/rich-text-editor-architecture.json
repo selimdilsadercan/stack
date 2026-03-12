@@ -1,0 +1,23 @@
+{
+  "id": "rich-text-editor-architecture",
+  "label": "Rich Text Editor Architecture",
+  "level": "standard",
+  "pillar": "frontend",
+  "category": "frontend-architecture",
+  "description": "Zengin metin düzenleme ve içerik hiyerarşisinin teknik temeli.",
+  "rationale": "Metni sadece HTML/Markdown olarak değil, yapısal bir veri modeli (JSON Tree) olarak saklayarak platformlar arası tutarlılık ve multiplayer düzenleme (CRDT) desteği sağlamak.",
+  "options": [
+    {
+      "id": "html-markdown-editor",
+      "label": "HTML/Markdown String-Based Editor",
+      "description": "İçeriği düz metin veya HTML string olarak saklayan editörler (React-Quill, SimpleMDE)."
+    },
+    {
+      "id": "block-based-json-editor",
+      "label": "Block-Based JSON Tree Editor (BlockNote / Slate / Editor.js)",
+      "description": "İçeriği her satırın bir 'block' olduğu hiyerarşik bir JSON yapısı olarak yöneten modern editörler."
+    }
+  ],
+  "default_option": "block-based-json-editor",
+  "source": "notion-clone Analysis"
+}

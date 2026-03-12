@@ -1,0 +1,23 @@
+{
+  "id": "llm-documentation-optimization",
+  "label": "LLM-Native Documentation Optimization",
+  "level": "standard",
+  "pillar": "integrations",
+  "category": "llm-ops",
+  "description": "Zengin MDX dokümantasyonunu, LLM'lerin (AI asistanları) daha iyi anlaması için ham kod bloklarına ve sadeleştirilmiş markdown yapılarına dönüştürme stratejisi.",
+  "rationale": "AI kod asistanlarının bileşen önizlemelerini veya karmaşık UI bileşenlerini doğrudan 'copy-paste' edilebilir ham kod olarak görmesini sağlayarak geliştirici verimliliğini artırmak.",
+  "options": [
+    {
+      "id": "human-centric-docs",
+      "label": "Human-Centric Documentation",
+      "description": "Sadece insanlar için optimize edilmiş görsel dökümanlar."
+    },
+    {
+      "id": "llm-resolved-source-docs",
+      "label": "LLM-Resolved Source Documentation",
+      "description": "Dokümantasyonun bir 'worker' aracılığıyla AI asistanları için ham koda dönüştürülmüş versiyonu."
+    }
+  ],
+  "default_option": "llm-resolved-source-docs",
+  "source": "shadcn-ui/ui Analysis"
+}

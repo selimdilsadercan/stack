@@ -1,0 +1,24 @@
+{
+  "id": "monitoring-alerting-strategy",
+  "label": "Monitoring & Alerting Infrastructure",
+  "category": "cloud-operations",
+  "level": "standard",
+  "pillar": "backend",
+  "options": [
+    {
+      "id": "cloudwatch-native",
+      "label": "CloudWatch Native (Cost-Optimized)",
+      "rationale": "Leverage built-in AWS metrics, logs, and dashboards. Zero extra instrumentation needed for AWS resources."
+    },
+    {
+      "id": "external-apm-datadog",
+      "label": "External APM (Datadog/NewRelic)",
+      "rationale": "Superior analysis tools and UI, but significantly higher cost and external dependency."
+    }
+  ],
+  "selection_rationale": "Native cloud tools are preferred unless advanced cross-cloud correlation or specialized APM tracing is mission-critical.",
+  "rules": [
+    "Every service must have a centralized health dashboard.",
+    "Critical alarms must be routed to instant messaging channels (Teams/Slack)."
+  ]
+}

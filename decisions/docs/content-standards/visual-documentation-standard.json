@@ -1,0 +1,28 @@
+{
+  "id": "visual-documentation-standard",
+  "label": "Visual Documentation & Asset Management",
+  "level": "detail",
+  "pillar": "docs",
+  "category": "content-standards",
+  "description": "Dökümantasyonda ekran görüntüleri, logolar ve illüstrasyonların kullanım standartları.",
+  "rationale": "Kullanıcının ürünü görmesini sağlayarak öğrenme eğrisini düşürmek ve marka kimliğini korumak.",
+  "options": [
+    {
+      "id": "screenshot-heavy-docs",
+      "label": "Screenshot-Heavy Support",
+      "description": "Her önemli adımın ekran görüntüleri ile desteklendiği rehberler."
+    },
+    {
+      "id": "interactive-demos",
+      "label": "Interactive Code Playgrounds",
+      "description": "Canlı kod blokları ve 'Run' butonları ile interaktif deneyim."
+    },
+    {
+      "id": "minimal-visuals",
+      "label": "Text-First / Minimal Visuals",
+      "description": "Görsellerden ziyade teknik metne odaklanan yapı."
+    }
+  ],
+  "default_option": "screenshot-heavy-docs",
+  "source": "ai-agent-tr Analysis"
+}

@@ -1,0 +1,29 @@
+{
+  "id": "env-management-automation",
+  "label": "Environment Management Automation",
+  "category": "infrastructure-strategy",
+  "level": "detail",
+  "description": "Automating the switching between different environments (Staging, Production, Local).",
+  "options": [
+    {
+      "id": "env-switch-script",
+      "label": "Environment Switching Scripts",
+      "description": "Custom TS/JS scripts to swap .env files or configuration constants.",
+      "selection_rationale": "Reduces human error when deploying to different regions or clusters.",
+      "rules": [
+        "Create a 'switch-env.ts' script.",
+        "Hook into the build process to ensure the correct env is loaded.",
+        "Never commit the actual .env files, only the generator scripts/templates."
+      ]
+    },
+    {
+      "id": "manual-env",
+      "label": "Manual .env Management",
+      "description": "Manually editing or renaming .env files.",
+      "rules": [
+        "Use .env.local for development."
+      ]
+    }
+  ],
+  "pillar": "backend"
+}

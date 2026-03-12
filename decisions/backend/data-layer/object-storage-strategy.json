@@ -1,0 +1,23 @@
+{
+  "id": "object-storage-strategy",
+  "label": "Cloud Object Storage Strategy",
+  "level": "standard",
+  "pillar": "backend",
+  "category": "data-layer",
+  "description": "Uygulama varlıklarının (resimler, dosyalar) saklanması ve yönetilmesi yöntemi.",
+  "rationale": "Dosya yükleme, tür güvenliği ve CDN dağıtımı gibi karmaşık süreçleri modernize etmek.",
+  "options": [
+    {
+      "id": "self-hosted-s3",
+      "label": "Self-Hosted / Generic S3 (Minio / AWS S3)",
+      "description": "Standart S3 SDK'ları ile manuel yönetim."
+    },
+    {
+      "id": "managed-developer-storage",
+      "label": "Managed Developer Storage (EdgeStore / UploadThing)",
+      "description": "Type-safe, frontend-integrated ve yönetilen dosya servisleri."
+    }
+  ],
+  "default_option": "managed-developer-storage",
+  "source": "notion-clone Analysis"
+}

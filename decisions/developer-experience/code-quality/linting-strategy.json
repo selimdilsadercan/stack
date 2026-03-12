@@ -1,0 +1,28 @@
+{
+  "id": "linting-strategy",
+  "label": "Linting & Static Analysis Strategy",
+  "level": "standard",
+  "pillar": "developer-experience",
+  "category": "code-quality",
+  "description": "Kodun statik olarak analiz edilmesi ve stil hatalarının/potansiyel bugların tespiti için kullanılan araç ve konfigürasyon stratejisi.",
+  "rationale": "Kod tutarlılığını sağlamak, ortak hataları erken yakalamak ve 'bikeshedding' tartışmalarını önlemek.",
+  "options": [
+    {
+      "id": "eslint-standard",
+      "label": "ESLint (Industry Standard)",
+      "description": "Geniş eklenti desteği ve yaygın topluluk kuralları ile standart JS/TS linter."
+    },
+    {
+      "id": "biome-lint",
+      "label": "Biome (Modern & Fast)",
+      "description": "Rust ile yazılmış, linter ve formatter'ı tek bir araçta birleştiren aşırı hızlı alternatif."
+    },
+    {
+      "id": "standalone-check",
+      "label": "Standalone/Framework Native",
+      "description": "Sadece framework'ün (Next.js, Vite) kendi sunduğu temel kontroller."
+    }
+  ],
+  "default_option": "eslint-standard",
+  "source": "Enrichment Initiative"
+}

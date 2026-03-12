@@ -1,0 +1,23 @@
+{
+  "id": "real-time-sync-architecture",
+  "label": "Real-time Sync & Backend Architecture",
+  "level": "core",
+  "pillar": "backend",
+  "category": "data-layer",
+  "description": "Veritabanı ve istemci arasındaki veri senkronizasyon paradigması.",
+  "rationale": "WebSocket, HTTP polling veya manuel cache invalidation ile uğraşmadan, değişen verinin anında tüm istemcilere yansıtılmasını (reactive database) sağlamak.",
+  "options": [
+    {
+      "id": "request-response-architecture",
+      "label": "Standard Request-Response (REST / GraphQL)",
+      "description": "Verilerin istemci tarafından çekildiği (pull-based) geleneksel yapı."
+    },
+    {
+      "id": "reactive-sync-architecture",
+      "label": "Reactive Sync-First Architecture (Convex / Firebase / Supabase Realtime)",
+      "description": "Tüm query'lerin otomatik olarak 'live subscription' olduğu, push-based senkronizasyon yapısı."
+    }
+  ],
+  "default_option": "reactive-sync-architecture",
+  "source": "notion-clone Analysis"
+}

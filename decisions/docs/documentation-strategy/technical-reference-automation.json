@@ -1,0 +1,23 @@
+{
+  "id": "technical-reference-automation",
+  "label": "Technical Reference Generation",
+  "level": "standard",
+  "pillar": "docs",
+  "category": "documentation-strategy",
+  "description": "Zorunlu alanlar, API referansları ve form şemalarının dökümantasyona aktarılma yöntemi.",
+  "rationale": "Kod ile döküman arasındaki senkronizasyonu korumak ve manuel güncelleme hatalarını önlemek.",
+  "options": [
+    {
+      "id": "manual-markdown-tables",
+      "label": "Manual Markdown Tables",
+      "description": "Teknik tabloların el ile yazılması."
+    },
+    {
+      "id": "schema-driven-docs",
+      "label": "Schema-Driven Auto-Docs",
+      "description": "JSON Schema veya OpenAPI tanımlarından otomatik üretilen referans sayfaları."
+    }
+  ],
+  "default_option": "schema-driven-docs",
+  "source": "ai-agent-tr Analysis"
+}

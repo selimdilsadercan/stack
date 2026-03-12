@@ -1,0 +1,23 @@
+{
+  "id": "global-modal-management",
+  "label": "Global Modal & Dialog Management",
+  "level": "standard",
+  "pillar": "frontend",
+  "category": "frontend-architecture",
+  "description": "Uygulama genelindeki modal, drawer ve dialog pencerelerinin yönetim stratejisi.",
+  "rationale": "Modalları her sayfa içine tek tek eklemek yerine, merkezi bir store ve provider ile yöneterek kod karmaşasını ve hydration hatalarını önlemek.",
+  "options": [
+    {
+      "id": "inline-page-modals",
+      "label": "Inline Page Modals",
+      "description": "Modalların kullanıldıkları sayfa veya bileşen içinde 'mount' edilmesi."
+    },
+    {
+      "id": "centralized-state-modals",
+      "label": "Centralized State Modals (Zustand + Root Provider)",
+      "description": "Modalların global bir store (Zustand) üzerinden açılıp kapandığı ve root seviyesinde bir provider ile render edildiği yapı."
+    }
+  ],
+  "default_option": "centralized-state-modals",
+  "source": "notion-clone Analysis"
+}
