@@ -1,0 +1,23 @@
+{
+  "id": "advanced-analytics-metrics",
+  "label": "Advanced Analytical & Predictive Metrics",
+  "category": "data-processing",
+  "level": "detail",
+  "pillar": "intelligence",
+  "description": "Categorizes the complexity and depth of data insights being derived.",
+  "options": [
+    {
+      "id": "predictive-trend-alignment",
+      "label": "Predictive Trend & Alignment Analysis",
+      "description": "Uses statistical correlation and trend detection to measure user progress and cross-dimensional alignment.",
+      "selection_rationale": "Necessary for educational/diagnostic project where 'improvement' is key.",
+      "rules": ["Calculate stability using standard deviation.", "Measure alignment using Pearson correlation between dimensions."]
+    },
+    {
+      "id": "descriptive-stats-only",
+      "label": "Descriptive Statistics (Basic Scoring)",
+      "description": "Standard counts, averages, and frequencies without predictive modelling.",
+      "rules": ["Ensure real-time aggregation for UI responsiveness."]
+    }
+  ]
+}

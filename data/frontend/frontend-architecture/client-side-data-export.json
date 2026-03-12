@@ -1,0 +1,23 @@
+{
+  "id": "client-side-data-export",
+  "label": "Client-Side Data & Report Export",
+  "category": "frontend-architecture",
+  "level": "detail",
+  "pillar": "frontend",
+  "description": "Determines where heavy data files (Excel, ZIP) are generated.",
+  "options": [
+    {
+      "id": "browser-native-gen",
+      "label": "Browser-Native Generation (JS Ops)",
+      "description": "Using libraries like xlsx or jszip to build files directly in the user's browser, reducing server load.",
+      "selection_rationale": "Infinite scalability for file generation as it costs 0 server resources.",
+      "rules": ["Use Web Workers for massive files to prevent UI thread blocking.", "Implement progress bars for larger sets."]
+    },
+    {
+      "id": "server-stream-export",
+      "label": "Server-Side Streaming / Export",
+      "description": "Backend generates files and provides a download link or stream.",
+      "rules": ["Implement cleanup jobs for temporary server-side files."]
+    }
+  ]
+}

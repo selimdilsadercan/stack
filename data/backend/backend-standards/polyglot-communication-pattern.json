@@ -1,0 +1,23 @@
+{
+  "id": "polyglot-communication-pattern",
+  "label": "Polyglot Microservice Communication",
+  "category": "backend-standards",
+  "level": "standard",
+  "pillar": "backend",
+  "description": "How services written in different languages (e.g., TS Backend + Python Worker) communicate.",
+  "options": [
+    {
+      "id": "secure-rest-bridge",
+      "label": "Secure REST/HTTP Bridge",
+      "description": "Services communicate via standard HTTP requests with strict API key or JWT validation.",
+      "selection_rationale": "Simplified debugging and universal compatibility across languages.",
+      "rules": ["Use environment-specific internal URLs.", "Enforce JSON body validation on both ends."]
+    },
+    {
+      "id": "shared-db-state",
+      "label": "Shared Database State (Anti-Pattern / Simple)",
+      "description": "Disconnected services read/write to the same DB tables with no direct communication.",
+      "rules": ["NOT RECOMMENDED for production unless using triggers."]
+    }
+  ]
+}
